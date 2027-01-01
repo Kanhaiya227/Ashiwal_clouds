@@ -51,11 +51,7 @@
       gap: 10px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
     .menu-toggle {
       background: #f8fafc;
       color: var(--text);
@@ -69,11 +65,7 @@
       align-items: center;
       justify-content: center;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .logo-img {
       width: 42px;
       height: 42px;
@@ -82,15 +74,8 @@
       border: 2px solid var(--red);
       background: #fff;
     }
-    .brand-text h1 {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.2px;
-    }
-    .brand-text h1 span {
-      color: var(--red);
-    }
+    .brand-text h1 { font-size: 18px; font-weight: 700; color: var(--text); letter-spacing: -0.2px; }
+    .brand-text h1 span { color: var(--red); }
     .verified-tick {
       display: inline-flex;
       align-items: center;
@@ -115,17 +100,8 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .brand-text p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
+    .brand-text p { font-size: 12px; color: var(--muted); }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     .admin-btn {
       background: #fffbeb;
       color: #b45309;
@@ -136,23 +112,11 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .admin-btn.logged-in {
-      background: var(--green);
-      color: #ffffff;
-      border-color: var(--green);
-    }
+    .admin-btn.logged-in { background: var(--green); color: #ffffff; border-color: var(--green); }
 
     /* Side Drawer Menu */
-    .menu-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      z-index: 150;
-    }
-    .menu-overlay.open {
-      display: block;
-    }
+    .menu-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 150; }
+    .menu-overlay.open { display: block; }
     .side-menu {
       position: fixed;
       top: 0;
@@ -168,9 +132,7 @@
       padding: 18px 14px;
       box-shadow: 4px 0 24px rgba(15, 23, 42, 0.08);
     }
-    .side-menu.open {
-      left: 0;
-    }
+    .side-menu.open { left: 0; }
     .side-menu-header {
       display: flex;
       justify-content: space-between;
@@ -179,25 +141,9 @@
       border-bottom: 1px solid var(--border);
       margin-bottom: 12px;
     }
-    .side-menu-header h2 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .close-menu {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      font-size: 20px;
-      cursor: pointer;
-    }
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      list-style: none;
-      overflow-y: auto;
-    }
+    .side-menu-header h2 { font-size: 16px; font-weight: 700; color: var(--accent); }
+    .close-menu { background: transparent; color: var(--muted); border: none; font-size: 20px; cursor: pointer; }
+    .menu-list { display: flex; flex-direction: column; gap: 6px; list-style: none; overflow-y: auto; }
     .menu-item {
       width: 100%;
       text-align: left;
@@ -215,19 +161,8 @@
       text-decoration: none;
       transition: 0.2s;
     }
-    .menu-item:hover {
-      background: #f1f5f9;
-      color: var(--text);
-    }
-    .menu-item.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    .menu-item.insta-link {
-      margin-top: 10px;
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-      color: #fff;
-    }
+    .menu-item:hover { background: #f1f5f9; color: var(--text); }
+    .menu-item.active { background: var(--accent); color: #ffffff; }
     .menu-footer {
       margin-top: auto;
       padding-top: 14px;
@@ -253,157 +188,11 @@
       overflow: hidden;
       box-shadow: 0 10px 25px rgba(2, 132, 199, 0.16);
     }
-    .welcome-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-    }
-    .welcome-banner-content {
-      position: relative;
-      z-index: 1;
-    }
-    .welcome-greeting {
-      font-size: 13px;
-      font-weight: 700;
-      color: #fde68a;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
-    }
-    .welcome-title {
-      font-size: 26px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 6px;
-      letter-spacing: -0.3px;
-    }
-    .welcome-sub {
-      font-size: 14.5px;
-      color: #f1f5f9;
-    }
-
-    /* Admin Panel */
-    .admin-panel {
-      display: none;
-      max-width: 1120px;
-      width: 100%;
-      margin: 18px auto 0;
-      padding: 0 16px;
-    }
-    .admin-panel.show {
-      display: block;
-    }
-    .admin-card {
-      background: #ffffff;
-      border: 1.5px solid #f59e0b;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-    }
-    .admin-card h2 {
-      font-size: 16px;
-      font-weight: 700;
-      color: #b45309;
-      margin-bottom: 12px;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .form-control {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-    }
-    .form-control:focus {
-      border-color: var(--accent);
-      background: #ffffff;
-    }
-    .admin-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    /* List-Wise Admin Tabs */
-    .admin-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    @media (min-width: 720px) {
-      .admin-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-    }
-    .admin-tab-btn {
-      background: #f8fafc;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-      transition: 0.2s;
-    }
-    .admin-tab-btn.active {
-      background: #f59e0b;
-      color: #0f172a;
-      border-color: #f59e0b;
-    }
-    .admin-pane {
-      display: none;
-    }
-    .admin-pane.active {
-      display: block;
-    }
-    .manage-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 360px;
-      overflow-y: auto;
-    }
-    .manage-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      flex-wrap: wrap;
-    }
-    .manage-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      flex: 1;
-      min-width: 180px;
-    }
-    .manage-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .manage-meta {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .welcome-banner::before { content: ""; position: absolute; inset: 0; background: rgba(15, 23, 42, 0.45); }
+    .welcome-banner-content { position: relative; z-index: 1; }
+    .welcome-greeting { font-size: 13px; font-weight: 700; color: #fde68a; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .welcome-title { font-size: 26px; font-weight: 800; color: #ffffff; margin-bottom: 6px; letter-spacing: -0.3px; }
+    .welcome-sub { font-size: 14.5px; color: #f1f5f9; }
     .visitor-badge {
       display: inline-flex;
       align-items: center;
@@ -417,33 +206,68 @@
       font-size: 12.5px;
       font-weight: 600;
     }
-    .btn-share {
-      background: #7c3aed;
-      color: #fff;
-    }
 
-    /* Top Bar Navigation */
-    .top-bar {
-      max-width: 1120px;
-      width: 100%;
-      margin: 18px auto 0;
-      padding: 0 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    /* Admin Panel */
+    .admin-panel { display: none; max-width: 1120px; width: 100%; margin: 18px auto 0; padding: 0 16px; }
+    .admin-panel.show { display: block; }
+    .admin-card {
+      background: #ffffff;
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
-    .nav-strip {
+    .admin-card h2 { font-size: 16px; font-weight: 700; color: #b45309; margin-bottom: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--accent); background: #ffffff; }
+    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .admin-nav { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    @media (min-width: 720px) { .admin-nav { flex-direction: row; flex-wrap: wrap; } }
+    .admin-tab-btn {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .admin-tab-btn.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .admin-pane { display: none; }
+    .admin-pane.active { display: block; }
+    .manage-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; }
+    .manage-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
       flex-wrap: wrap;
     }
-    .nav-arrows {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .manage-info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 180px; }
+    .manage-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    .manage-meta { font-size: 12px; color: var(--muted); }
+
+    /* Top Bar Navigation */
+    .top-bar { max-width: 1120px; width: 100%; margin: 18px auto 0; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+    .nav-strip { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-arrows { display: flex; gap: 6px; align-items: center; }
     .nav-btn {
       background: #ffffff;
       color: var(--text);
@@ -454,25 +278,8 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .nav-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-    .current-title {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.2px;
-    }
-    .follow-pill {
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: 20px;
-      background: linear-gradient(45deg, #f09433 0%, #dc2743 50%, #bc1888 100%);
-    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .current-title { font-size: 19px; font-weight: 700; color: var(--text); letter-spacing: -0.2px; }
     .search-input {
       width: 100%;
       padding: 12px 16px;
@@ -484,119 +291,56 @@
       outline: none;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
-    .search-input:focus {
-      border-color: var(--accent);
-    }
+    .search-input:focus { border-color: var(--accent); }
 
     /* Main Content */
-    main {
-      max-width: 1120px;
-      width: 100%;
-      margin: 18px auto 40px;
-      padding: 0 16px;
-      flex: 1;
-    }
-    .home-menu-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
-      max-width: 720px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .home-menu-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 18px;
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 14px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    .home-menu-card:hover {
-      transform: translateX(4px);
-      border-color: var(--accent);
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.1);
-    }
-    .home-menu-icon {
-      font-size: 24px;
-      width: 40px;
-      text-align: center;
-    }
-    .home-menu-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .home-menu-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .section {
-      display: none;
-    }
-    .section.active {
-      display: block;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 18px;
-    }
+    main { max-width: 1120px; width: 100%; margin: 18px auto 40px; padding: 0 16px; flex: 1; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
 
-    /* Folder Cards */
-    .folder-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 16px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      transition: transform 0.2s, border-color 0.2s;
+    /* Compact Photo Grid */
+    #grid-photos {
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 12px;
     }
-    .folder-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
+    #grid-photos .card img {
+      height: 150px;
+      object-fit: cover;
+      object-position: top;
     }
-    .folder-icon {
-      font-size: 38px;
-    }
-    .folder-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .folder-count {
-      font-size: 12px;
-      color: var(--accent);
-      background: #e0f2fe;
-      padding: 3px 10px;
-      border-radius: 12px;
-    }
-    .back-folder-btn {
-      background: #ffffff;
-      color: var(--accent);
-      border: 1px solid #cbd5e1;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 14px;
-      display: inline-flex;
-      align-items: center;
+    #grid-photos .card-body {
+      padding: 8px 10px;
       gap: 6px;
     }
+    #grid-photos .card h3 {
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .icon-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .icon-btn:hover { background: #e2e8f0; }
+    .icon-btn.dl { background: #dcfce7; border-color: #86efac; color: #15803d; }
+    .icon-btn.sh { background: #ede9fe; border-color: #c4b5fd; color: #6d28d9; }
 
     /* Item Cards */
     .card {
@@ -606,28 +350,19 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: #cbd5e1;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
     .card img {
       width: 100%;
-      height: 200px;
+      height: 220px;
       object-fit: cover;
+      object-position: top;
       background: #e2e8f0;
       cursor: zoom-in;
     }
-    .card-body {
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 8px;
-    }
+    .card-body { padding: 15px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
     .badge {
       display: inline-block;
       width: fit-content;
@@ -638,21 +373,8 @@
       background: #e0f2fe;
       color: #0369a1;
     }
-    .badge.gold {
-      background: #fef3c7;
-      color: #b45309;
-    }
-    .card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .card p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.6;
-      flex: 1;
-    }
+    .card h3 { font-size: 16px; font-weight: 700; color: var(--text); }
+    .card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; flex: 1; }
     .prompt-box {
       background: #f8fafc;
       border: 1px dashed #cbd5e1;
@@ -676,12 +398,7 @@
     }
 
     /* Buttons */
-    .actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 6px;
-      flex-wrap: wrap;
-    }
+    .actions { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
     .btn {
       flex: 1;
       padding: 9px 12px;
@@ -694,37 +411,11 @@
       text-decoration: none;
       display: inline-block;
     }
-    .btn-dl {
-      background: var(--green);
-      color: #ffffff;
-    }
-    .btn-copy {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    .btn-view {
-      background: #f1f5f9;
-      color: var(--text);
-      border: 1px solid #cbd5e1;
-    }
-    .btn-edit {
-      background: #f59e0b;
-      color: #0f172a;
-    }
-    .btn-del {
-      background: var(--red);
-      color: #ffffff;
-    }
-    .admin-item-btns {
-      display: none;
-      gap: 8px;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      margin-top: 4px;
-    }
-    body.is-admin.admin-panel-open .admin-item-btns {
-      display: flex;
-    }
+    .btn-dl { background: var(--green); color: #ffffff; }
+    .btn-copy { background: var(--accent); color: #ffffff; }
+    .btn-view { background: #f1f5f9; color: var(--text); border: 1px solid #cbd5e1; }
+    .btn-edit { background: #f59e0b; color: #0f172a; }
+    .btn-del { background: var(--red); color: #ffffff; }
 
     /* About Card */
     .about-card {
@@ -745,27 +436,10 @@
       border: 3px solid var(--red);
       background: #fff;
       margin-bottom: 14px;
-      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.16);
     }
-    .about-card h2 {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-    .about-credit {
-      font-size: 13.5px;
-      color: #b45309;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-    .about-card p {
-      font-size: 14.5px;
-      color: var(--muted);
-      line-height: 1.75;
-      max-width: 560px;
-      margin: 0 auto 22px;
-    }
+    .about-card h2 { font-size: 24px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .about-credit { font-size: 13.5px; color: #b45309; font-weight: 700; margin-bottom: 14px; }
+    .about-card p { font-size: 14.5px; color: var(--muted); line-height: 1.75; max-width: 560px; margin: 0 auto 22px; }
     .insta-btn {
       display: inline-flex;
       align-items: center;
@@ -779,146 +453,85 @@
       font-size: 14px;
     }
 
-    /* Rating & Feedback */
-    .feedback-wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .feedback-form-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    .feedback-form-card h3 {
-      font-size: 16.5px;
-      font-weight: 700;
-      color: #b45309;
-      margin-bottom: 10px;
-    }
-    .star-picker {
-      display: flex;
-      gap: 6px;
-      font-size: 26px;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-    .star-picker span {
-      color: #cbd5e1;
-      transition: 0.15s;
-    }
-    .star-picker span.active {
-      color: #f59e0b;
-    }
-    .fb-section-heading {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: #b45309;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-    }
-    .fb-item {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-    }
-    .fb-item.official {
-      border-left: 4px solid #f59e0b;
-      background: #fffbeb;
-    }
-    .fb-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      gap: 8px;
-    }
-    .fb-author {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 14px;
-    }
-    .fb-stars {
-      color: #f59e0b;
-      font-size: 13.5px;
-    }
-    .fb-msg {
-      font-size: 14px;
-      color: var(--text);
-      line-height: 1.65;
-    }
-    .fb-date {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
+    /* Feedback */
+    .feedback-wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .feedback-form-card { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .star-picker { display: flex; gap: 6px; font-size: 26px; cursor: pointer; margin-bottom: 12px; }
+    .star-picker span { color: #cbd5e1; }
+    .star-picker span.active { color: #f59e0b; }
+    .fb-item { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 15px; }
+    .fb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .fb-author { font-weight: 700; color: var(--accent); font-size: 14px; }
+    .fb-stars { color: #f59e0b; font-size: 13.5px; }
+    .fb-msg { font-size: 14px; color: var(--text); }
+    .fb-date { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
 
     /* Modals */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.85);
       z-index: 999;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 16px;
       flex-direction: column;
       gap: 12px;
     }
-    .modal.open {
+    .modal.open { display: flex; }
+    .modal img { max-width: 96%; max-height: 76vh; border-radius: 10px; object-fit: contain; }
+    .modal-controls {
       display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
     }
-    .modal img {
-      max-width: 95%;
-      max-height: 80vh;
-      border-radius: 10px;
+    .modal-nav-btn {
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
+    .modal-nav-btn.save { background: #dcfce7; color: #15803d; }
+    .modal-nav-btn.share { background: #ede9fe; color: #6d28d9; }
     .login-box {
       background: #ffffff;
-      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
       max-width: 350px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
     }
-    .login-box h3 {
-      color: var(--text);
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
+    .login-box h3 { color: var(--text); font-size: 18px; font-weight: 700; margin-bottom: 14px; }
     .modal-close {
       background: var(--red);
       color: #fff;
       border: none;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-      padding: 20px 16px;
+    .status-note {
       text-align: center;
-      font-size: 13px;
+      padding: 24px;
       color: var(--muted);
+      font-size: 14px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+      grid-column: 1 / -1;
     }
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
+
+    footer { border-top: 1px solid var(--border); background: #ffffff; padding: 20px 16px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
     .toast {
       position: fixed;
       bottom: 20px;
@@ -949,20 +562,19 @@
       </div>
     </div>
     <div class="header-right">
-      <span id="storageStatus" class="storage-pill">● Auto-Saved (Safe)</span>
+      <span id="storageStatus" class="storage-pill">● Auto-Load Active</span>
       <button id="adminToggleBtn" class="admin-btn" onclick="handleAdminClick()">🔐 Admin</button>
     </div>
   </header>
 
-  <!-- List-Wise Side Menu -->
+  <!-- Side Menu -->
   <div id="menuOverlay" class="menu-overlay" onclick="toggleMenu(false)"></div>
   <nav id="sideMenu" class="side-menu">
     <div class="side-menu-header">
       <h2>Main Menu</h2>
       <button class="close-menu" onclick="toggleMenu(false)">✕</button>
     </div>
-    <!-- Side Drawer Menu -->
-    <ul class="menu-list" id="mainMenuList">
+    <ul class="menu-list">
       <li><button class="menu-item active" data-tab="photos" onclick="openTab('photos')">🖼️ HD Photos (Home)</button></li>
       <li><button class="menu-item" data-tab="prompts" onclick="openTab('prompts')">🤖 AI Prompts</button></li>
       <li><button class="menu-item" data-tab="mantras" onclick="openTab('mantras')">🕉️ Sanskrit Mantras</button></li>
@@ -970,142 +582,69 @@
       <li><button class="menu-item" data-tab="audio" onclick="openTab('audio')">🎵 Audio / MP3</button></li>
       <li><button class="menu-item" data-tab="feedback" onclick="openTab('feedback')">⭐ Rating &amp; Feedback</button></li>
       <li><button class="menu-item" data-tab="about" onclick="openTab('about')">ℹ️ About Us</button></li>
-      <li id="customMenuAnchor" style="display:none;"></li>
     </ul>
-    <div class="menu-footer">© 2026 The Creative Studio • by Mr. AK</div>
+    <div class="menu-footer">© 2027 The Creative Studio • by Mr. AK</div>
   </nav>
 
   <!-- Welcome Banner -->
   <div id="welcomeBanner" class="welcome-banner">
     <div class="welcome-banner-content">
-      <div id="bannerGreeting" class="welcome-greeting" dir="auto">Good Morning • Radhe Radhe • Jai Shree Krishna</div>
-      <div id="bannerTitle" class="welcome-title" dir="auto">Welcome to The Creative Studio</div>
-      <div id="bannerSub" class="welcome-sub" dir="auto">HD Photos, AI Prompts, Sanskrit Mantras, Blogs &amp; More — All in One Place</div>
+      <div id="bannerGreeting" class="welcome-greeting">Good Morning • Radhe Radhe • Jai Shree Krishna</div>
+      <div id="bannerTitle" class="welcome-title">Welcome to The Creative Studio</div>
+      <div id="bannerSub" class="welcome-sub">HD Photos, AI Prompts, Sanskrit Mantras, Blogs &amp; More — All in One Place</div>
       <div class="visitor-badge">👁️ Visitors: <span id="bannerVisitorCount">1</span></div>
     </div>
   </div>
 
-  <!-- Admin Panel (List-Wise) -->
+  <!-- Admin Panel -->
   <div id="adminPanel" class="admin-panel">
     <div class="admin-card">
-      <h2>🛠️ Admin Control Panel — Select a Section</h2>
+      <h2>🛠️ Admin Control Panel</h2>
       <div class="admin-nav">
-        <button class="admin-tab-btn active" data-apane="photos" onclick="openAdminPane('photos')">🖼️ HD Photos Upload</button>
-        <button class="admin-tab-btn" data-apane="prompts" onclick="openAdminPane('prompts')">🤖 AI Prompts</button>
-        <button class="admin-tab-btn" data-apane="mantras" onclick="openAdminPane('mantras')">🕉️ Sanskrit Mantras</button>
-        <button class="admin-tab-btn" data-apane="blogs" onclick="openAdminPane('blogs')">📝 Blogs</button>
-        <button class="admin-tab-btn" data-apane="audio" onclick="openAdminPane('audio')">🎵 Audio / MP3</button>
-        <button class="admin-tab-btn" data-apane="manage" onclick="openAdminPane('manage')">📋 Manage All Posts</button>
-        <button class="admin-tab-btn" data-apane="banner" onclick="openAdminPane('banner')">🎨 Banner &amp; Wallpaper</button>
-        <button class="admin-tab-btn" data-apane="settings" onclick="openAdminPane('settings')">🔐 Password &amp; Menu</button>
+        <button class="admin-tab-btn active" onclick="openAdminPane('editor', this)">➕ Add Content</button>
+        <button class="admin-tab-btn" onclick="openAdminPane('manage', this)">📋 Manage Posts</button>
+        <button class="admin-tab-btn" onclick="openAdminPane('settings', this)">🔐 Password &amp; Export</button>
       </div>
 
-      <!-- Content Upload Pane -->
       <div id="apane-editor" class="admin-pane active">
-        <h2 id="formHeading">➕ Upload HD Photo</h2>
         <input type="hidden" id="editIndex" value="-1">
         <div class="form-grid">
-          <select id="itemType" class="form-control" onchange="updateFormFields()">
+          <select id="itemType" class="form-control">
             <option value="photos">HD Photo</option>
             <option value="prompts">AI Prompt</option>
             <option value="mantras">Sanskrit Mantra</option>
             <option value="blogs">Blog</option>
             <option value="audio">Audio / MP3</option>
           </select>
-          <input type="text" id="itemTitle" class="form-control" dir="auto" placeholder="Title">
-          <input type="text" id="itemCategory" class="form-control" dir="auto" placeholder="Folder / Category (e.g. Daily)">
+          <input type="text" id="itemTitle" class="form-control" placeholder="Title">
+          <input type="text" id="itemCategory" class="form-control" placeholder="Category (e.g. Devotional)">
         </div>
-
-        <div id="field-src" style="margin-bottom:10px;">
-          <input type="text" id="itemSrc" class="form-control" placeholder="Image/Audio URL or GitHub path (e.g. photos/pic1.jpg)">
-          <label style="font-size:11.5px; color:var(--muted); display:block; margin-top:6px;">
-            Or choose a single photo from your device:
-            <input type="file" id="itemFile" accept="image/*" style="margin-top:4px; color:#cbd5e1;" onchange="handleFileSelect(this)">
-          </label>
-        </div>
-
-        <div id="bulkUploadBox" style="margin-bottom:10px; padding:12px; border:1px dashed #cbd5e1; border-radius:8px; background:#f8fafc;">
-          <div style="font-size:12.5px; color:var(--accent); font-weight:700; margin-bottom:6px;">
-            📤 Bulk Upload Multiple Photos at Once (Admin Only)
-          </div>
-          <div class="form-grid" style="margin-bottom:6px;">
-            <select id="bulkFolderSelect" class="form-control" onchange="syncBulkFolder(this.value)">
-              <option value="">-- Choose Existing Folder --</option>
-            </select>
-            <input type="text" id="bulkFolderNew" class="form-control" dir="auto" placeholder="Or type a new folder name...">
-          </div>
-          <input type="file" id="bulkFiles" accept="image/*" multiple style="color:var(--text); font-size:12.5px; margin-bottom:8px; display:block;">
-          <button class="btn btn-copy" style="flex:none; padding:8px 16px;" onclick="handleBulkUpload()">🚀 Upload All Selected Photos</button>
-        </div>
-
-        <div id="field-sanskrit" style="display:none; margin-bottom:10px;">
-          <textarea id="itemSanskrit" class="form-control" dir="auto" rows="2" placeholder="Write Sanskrit Mantra / Hindi / Urdu text here..."></textarea>
-        </div>
-
-        <textarea id="itemBody" class="form-control" dir="auto" rows="3" placeholder="Description / AI Prompt / Meaning / Blog text (supports English, Hindi, Sanskrit, Urdu)..."></textarea>
-
+        <input type="text" id="itemSrc" class="form-control" style="margin-bottom:10px;" placeholder="Image/Audio URL (or photos/filename.jpg)">
+        <textarea id="itemBody" class="form-control" rows="3" placeholder="Prompt / Mantra / Blog text..."></textarea>
         <div class="admin-actions">
           <button class="btn btn-dl" style="flex:none; padding:10px 18px;" onclick="saveItem()">💾 Save Item</button>
           <button class="btn btn-view" style="flex:none; padding:10px 14px;" onclick="resetForm()">Clear</button>
         </div>
       </div>
 
-      <!-- Manage All Uploaded Posts Pane -->
       <div id="apane-manage" class="admin-pane">
-        <div class="form-grid" style="margin-bottom:10px;">
-          <select id="manageFilterType" class="form-control" onchange="renderManageList()">
-            <option value="all">All Categories</option>
-            <option value="photos">HD Photos</option>
-            <option value="prompts">AI Prompts</option>
-            <option value="mantras">Sanskrit Mantras</option>
-            <option value="blogs">Blogs</option>
-            <option value="audio">Audio / MP3</option>
-          </select>
-        </div>
         <div id="managePostsList" class="manage-list"></div>
       </div>
 
-      <!-- Banner Editor Pane -->
-      <div id="apane-banner" class="admin-pane">
-        <div class="form-grid">
-          <input type="text" id="banGreetingInput" class="form-control" dir="auto" placeholder="Greeting text">
-          <input type="text" id="banTitleInput" class="form-control" dir="auto" placeholder="Main banner title">
-          <input type="text" id="banSubInput" class="form-control" dir="auto" placeholder="Subtitle">
-          <input type="text" id="banBgInput" class="form-control" placeholder="Wallpaper URL (e.g. photos/bg.jpg)">
-        </div>
-        <div style="margin-bottom:10px;">
-          <label style="font-size:12px; color:var(--accent); font-weight:600; display:block;">
-            📤 Or upload banner wallpaper from your device:
-            <input type="file" id="banBgFile" accept="image/*" style="margin-top:6px; color:var(--text); display:block;" onchange="handleBannerFileSelect(this)">
-          </label>
-        </div>
-        <div class="admin-actions">
-          <button class="btn btn-dl" style="flex:none; padding:9px 16px;" onclick="saveBannerSettings()">💾 Update Banner</button>
-        </div>
-      </div>
-
-      <!-- Password & Custom Menu Pane -->
       <div id="apane-settings" class="admin-pane">
         <div class="form-grid">
           <input type="password" id="newAdminPass" class="form-control" placeholder="New Admin Password">
-          <input type="password" id="confirmAdminPass" class="form-control" placeholder="Confirm New Password">
           <button class="btn btn-edit" style="flex:none; padding:9px 16px;" onclick="changeAdminPassword()">🔑 Update Password</button>
         </div>
-        <div class="form-grid" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
-          <input type="text" id="newMenuIcon" class="form-control" placeholder="Icon / Emoji (e.g. 📚)">
-          <input type="text" id="newMenuName" class="form-control" dir="auto" placeholder="New List / Menu Name (e.g. Quotes)">
-          <button class="btn btn-copy" style="flex:none; padding:9px 16px;" onclick="addCustomMenuSection()">➕ Add to Menu List</button>
+        <div class="admin-actions">
+          <button class="btn btn-copy" style="flex:none; padding:9px 16px;" onclick="copyExportCode()">📋 Copy Updated DATA Code</button>
+          <button class="btn btn-del" style="flex:none; padding:9px 16px;" onclick="logoutAdmin()">🚪 Logout</button>
         </div>
-      </div>
-
-      <div class="admin-actions" style="border-top:1px solid var(--border); padding-top:12px; margin-top:14px;">
-        <button class="btn btn-copy" style="flex:none; padding:9px 16px;" onclick="copyExportCode()">📋 Copy Updated DATA Code</button>
-        <button class="btn btn-del" style="flex:none; padding:9px 16px;" onclick="logoutAdmin()">🚪 Logout</button>
       </div>
     </div>
   </div>
 
-  <!-- Top Navigation Strip & Search -->
+  <!-- Top Navigation & Search -->
   <div class="top-bar">
     <div class="nav-strip">
       <div class="nav-arrows">
@@ -1114,898 +653,562 @@
       </div>
       <div id="sectionTitle" class="current-title">🖼️ HD Photos</div>
     </div>
-    <input type="text" id="searchInput" class="search-input" dir="auto" placeholder="Search folders, photos, prompts, mantras, or blogs..." oninput="filterItems(this.value)">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search photos, prompts, mantras, or blogs..." oninput="renderAll()">
   </div>
 
+  <!-- Main Content -->
   <main>
-    <!-- Professional Home List View (No folders shown to visitors) -->
-    <section id="sec-home" class="section active">
-      <div class="home-menu-grid" id="homeMenuGrid"></div>
-    </section>
-
-    <!-- HD Photos (Shows all admin-uploaded photos directly on click) -->
-    <section id="sec-photos" class="section">
-      <button class="back-folder-btn" onclick="openTab('home')">⬅ Back to Menu List</button>
-      <div id="grid-photos" class="grid"></div>
-    </section>
-
-    <!-- AI Prompts (Shows all prompts directly on click) -->
-    <section id="sec-prompts" class="section">
-      <button class="back-folder-btn" onclick="openTab('home')">⬅ Back to Menu List</button>
-      <div id="grid-prompts" class="grid"></div>
-    </section>
-
-    <!-- Sanskrit Mantras -->
-    <section id="sec-mantras" class="section">
-      <button class="back-folder-btn" onclick="openTab('home')">⬅ Back to Menu List</button>
-      <div id="grid-mantras" class="grid"></div>
-    </section>
-
-    <!-- Blogs -->
-    <section id="sec-blogs" class="section">
-      <button class="back-folder-btn" onclick="openTab('home')">⬅ Back to Menu List</button>
-      <div id="grid-blogs" class="grid"></div>
-    </section>
-
-    <!-- Audio -->
-    <section id="sec-audio" class="section">
-      <button class="back-folder-btn" onclick="openTab('home')">⬅ Back to Menu List</button>
-      <div id="grid-audio" class="grid"></div>
-    </section>
-
-    <div id="customSectionsContainer"></div>
-
-    <!-- Rating & Feedback -->
-    <section id="sec-feedback" class="section">
-      <div class="feedback-wrap">
-        <div class="feedback-form-card">
-          <h3 id="fbHeading">⭐ Give Your Rating &amp; Feedback</h3>
-          <div class="star-picker" id="starPicker">
-            <span data-val="1" class="active" onclick="setRating(1)">★</span>
-            <span data-val="2" class="active" onclick="setRating(2)">★</span>
-            <span data-val="3" class="active" onclick="setRating(3)">★</span>
-            <span data-val="4" class="active" onclick="setRating(4)">★</span>
-            <span data-val="5" class="active" onclick="setRating(5)">★</span>
-          </div>
-          <input type="text" id="fbName" class="form-control" dir="auto" placeholder="Your Name or Instagram ID (e.g. @rahul_07)" style="margin-bottom:10px;">
-          <textarea id="fbMessage" class="form-control" dir="auto" rows="3" placeholder="Write your feedback in English, Hindi, Sanskrit, or Urdu..." style="margin-bottom:10px;"></textarea>
-          <button class="btn btn-dl" style="width:100%; padding:11px;" onclick="submitFeedback()">🚀 Submit Feedback</button>
-        </div>
-        <div class="fb-section-heading" id="fbOfficialHeading">📌 Official / Admin Notes</div>
-        <div id="feedbackOfficialList" style="display:flex; flex-direction:column; gap:10px;"></div>
-        <div class="fb-section-heading" id="fbVisitorHeading" style="color:var(--accent); margin-top:12px;">💬 Visitor Feedbacks</div>
-        <div id="feedbackList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    <section id="sec-photos" class="section active">
+      <div id="grid-photos" class="grid">
+        <div class="status-note">GitHub photos folder se images load ho rahi hain...</div>
       </div>
     </section>
 
-    <!-- About Us -->
+    <section id="sec-prompts" class="section">
+      <div id="grid-prompts" class="grid"></div>
+    </section>
+
+    <section id="sec-mantras" class="section">
+      <div id="grid-mantras" class="grid"></div>
+    </section>
+
+    <section id="sec-blogs" class="section">
+      <div id="grid-blogs" class="grid"></div>
+    </section>
+
+    <section id="sec-audio" class="section">
+      <div id="grid-audio" class="grid"></div>
+    </section>
+
+    <section id="sec-feedback" class="section">
+      <div class="feedback-wrap">
+        <div class="feedback-form-card">
+          <h3 style="color:#b45309; margin-bottom:10px;">⭐ Give Rating &amp; Feedback</h3>
+          <div class="star-picker" id="starPicker">
+            <span data-v="1" class="active" onclick="setRating(1)">★</span>
+            <span data-v="2" class="active" onclick="setRating(2)">★</span>
+            <span data-v="3" class="active" onclick="setRating(3)">★</span>
+            <span data-v="4" class="active" onclick="setRating(4)">★</span>
+            <span data-v="5" class="active" onclick="setRating(5)">★</span>
+          </div>
+          <input type="text" id="fbName" class="form-control" style="margin-bottom:8px;" placeholder="Your Name">
+          <textarea id="fbMsg" class="form-control" rows="2" style="margin-bottom:10px;" placeholder="Write your feedback..."></textarea>
+          <button class="btn btn-dl" onclick="submitFeedback()">Submit Feedback</button>
+        </div>
+        <div id="feedbackList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </section>
+
     <section id="sec-about" class="section">
       <div class="about-card">
-        <img src="logo.png" alt="The Creative Studio" class="about-logo" onerror="this.style.display='none'">
+        <img src="logo.png" alt="Logo" class="about-logo" onerror="this.style.display='none'">
         <h2>The Creative Studio</h2>
-        <div class="about-credit">Official Portal • Created by Mr. AK</div>
-        <p>
-          Welcome to <strong>The Creative Studio (@tcs_studio_)</strong>! This is your one-stop official creative portal for HD Photos, AI Prompts, Sanskrit Mantras, Spiritual &amp; Creative Blogs, and Audio tracks — all organized cleanly for easy viewing and downloading.
-        </p>
-        <a class="insta-btn" href="https://www.instagram.com/tcs_studio_/" target="_blank" rel="noopener">
-          📸 Follow @tcs_studio_ on Instagram
-        </a>
+        <div class="about-credit">Created by Mr. AK (@tcs_studio_)</div>
+        <p>Welcome to the official digital hub of The Creative Studio. Yahan aapko HD Devotional Wallpapers, AI Art Prompts, Sanskrit Mantras, Blogs aur Audio tracks ek hi jagah milenge.</p>
+        <a href="https://instagram.com/tcs_studio_" target="_blank" class="insta-btn">Follow @tcs_studio_ on Instagram</a>
       </div>
     </section>
   </main>
 
-  <!-- Image Preview Modal -->
-  <div id="imgModal" class="modal" onclick="closeModal('imgModal')">
-    <img id="modalImg" src="" alt="Preview" onclick="event.stopPropagation()">
-    <button class="modal-close" onclick="closeModal('imgModal')">✕ Close</button>
+  <!-- Full-Size Photo Modal with Prev/Next/Save/Share/Back -->
+  <div id="imgModal" class="modal" onclick="if(event.target === this) closeModalWithHistory()">
+    <img id="modalImg" src="" alt="Preview">
+    <div class="modal-controls">
+      <button class="modal-nav-btn" onclick="event.stopPropagation(); stepPhoto(-1)">⬅ Prev</button>
+      <button class="modal-nav-btn save" onclick="event.stopPropagation(); downloadCurrentModalPhoto()">⬇ Save</button>
+      <button class="modal-nav-btn share" onclick="event.stopPropagation(); shareCurrentModalPhoto()">📤 Share</button>
+      <button class="modal-nav-btn" onclick="event.stopPropagation(); stepPhoto(1)">Next ➡</button>
+      <button class="modal-close" onclick="event.stopPropagation(); closeModalWithHistory()">✕ Back</button>
+    </div>
   </div>
 
   <!-- Admin Login Modal -->
-  <div id="loginModal" class="modal" onclick="closeModal('loginModal')">
-    <div class="login-box" onclick="event.stopPropagation()">
+  <div id="loginModal" class="modal">
+    <div class="login-box">
       <h3>🔐 Admin Login</h3>
-      <input type="email" id="adminEmailInput" class="form-control" placeholder="Enter Admin Email ID" style="margin-bottom:10px;" onkeydown="if(event.key==='Enter') verifyAdmin()">
-      <input type="password" id="adminPassInput" class="form-control" placeholder="Enter Password" style="margin-bottom:12px;" autocomplete="new-password" onkeydown="if(event.key==='Enter') verifyAdmin()">
+      <input type="password" id="adminPassInput" class="form-control" style="margin-bottom:12px;" placeholder="Enter password (default: 1234)">
       <div style="display:flex; gap:8px;">
         <button class="btn btn-dl" onclick="verifyAdmin()">Login</button>
-        <button class="btn btn-view" onclick="closeModal('loginModal')">Cancel</button>
+        <button class="btn btn-view" onclick="document.getElementById('loginModal').classList.remove('open')">Cancel</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="toast"></div>
 
   <footer>
-    © 2026 <strong>The Creative Studio</strong> • Official Portal by Mr. AK •
-    <a href="https://www.instagram.com/tcs_studio_/" target="_blank" rel="noopener">@tcs_studio_</a>
+    © 2027 <strong>The Creative Studio (@tcs_studio_)</strong> • Made by Mr. AK • <a href="https://kanhaiya227.github.io/Ashiwal_clouds/">Official Portal</a>
   </footer>
 
   <script>
-    const STORAGE_KEYS = {
-      DATA: 'tcs_studio_data_v2',
-      PASS: 'tcs_studio_admin_pass_v2',
-      BANNER: 'tcs_studio_banner_v2',
-      MENUS: 'tcs_studio_menus_v2',
-      FEEDBACK: 'tcs_studio_feedback_v2',
-      VISITORS: 'tcs_studio_visitors_v2'
-    };
-
+    // === 1. DEFAULT DATA ===
     const DEFAULT_DATA = [
       {
-        type: 'photos',
-        title: 'Divine Morning Glow',
-        category: 'Daily',
-        src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900',
-        body: 'Peaceful HD sunrise wallpaper for your mobile & desktop.'
+        id: "p1",
+        type: "prompts",
+        title: "Divine Krishna 8K Prompt",
+        category: "AI Art",
+        body: "Ultra-realistic 8K cinematic portrait of Lord Krishna playing bansuri under a glowing kadamba tree, golden twilight rays, peacock feather, serene smile, volumetric lighting."
       },
       {
-        type: 'prompts',
-        title: 'Cinematic Portrait Prompt',
-        category: 'Portraits',
-        src: '',
-        body: 'Ultra-realistic cinematic portrait, dramatic golden hour lighting, shallow depth of field, 85mm lens, sharp focus, 8k resolution.'
-      },
-      {
-        type: 'mantras',
-        title: 'Gayatri Mantra',
-        category: 'Vedic',
-        sanskrit: 'ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्॥',
-        body: 'We meditate upon the spiritual effulgence of the adorable Supreme Divine Reality. May that Divine Light illuminate our intellect.'
-      },
-      {
-        type: 'blogs',
-        title: 'Welcome to Our Official Portal',
-        category: 'Updates',
-        body: 'Here you will find curated HD photos, AI art prompts, sacred Sanskrit mantras, and insightful blogs updated regularly by The Creative Studio.'
-      },
-      {
-        type: 'audio',
-        title: 'Sample Meditation Track',
-        category: 'Relax',
-        src: '',
-        body: 'Add your MP3 URL from the Admin panel to let visitors play and download audio.'
+        id: "m1",
+        type: "mantras",
+        title: "Mahamrityunjaya Mantra",
+        category: "Shiva",
+        body: "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्।\nउर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्॥"
       }
     ];
 
-    const DEFAULT_FEEDBACKS = [
-      {
-        name: 'Admin (@tcs_studio_)',
-        stars: 5,
-        msg: 'Welcome everyone! Feel free to share your honest feedback and suggestions below.',
-        date: new Date().toLocaleDateString(),
-        official: true
-      }
-    ];
-    const BASE_TABS = ['home', 'photos', 'prompts', 'mantras', 'blogs', 'audio', 'feedback', 'about'];
+    const TABS = ["photos", "prompts", "mantras", "blogs", "audio", "feedback", "about"];
     const TAB_TITLES = {
-      home: '🏠 Official Menu List',
-      photos: '🖼️ HD Photos',
-      prompts: '🤖 AI Prompts',
-      mantras: '🕉️ Sanskrit Mantras',
-      blogs: '📝 Blogs',
-      audio: '🎵 Audio / MP3',
-      feedback: '⭐ Rating & Feedback',
-      about: 'ℹ️ About Us'
+      photos: "🖼️ HD Photos",
+      prompts: "🤖 AI Prompts",
+      mantras: "🕉️ Sanskrit Mantras",
+      blogs: "📝 Blogs",
+      audio: "🎵 Audio / MP3",
+      feedback: "⭐ Rating & Feedback",
+      about: "ℹ️ About Us"
     };
 
-    let DATA = [];
-    let customMenus = [];
-    let feedbacks = [];
-    let currentTab = 'photos';
-    let currentFolders = { photos: null, prompts: null };
+    let currentTab = "photos";
     let isAdmin = false;
-    let selectedRating = 5;
+    let selectedStars = 5;
+    let items = [];
+    let currentPhotoIndex = -1;
+    let currentPhotoList = [];
 
-    // IndexedDB Helper for Large Persistent Browser Storage (prevents data loss on refresh/back)
-    const DB_NAME = 'TCS_Studio_Official_DB';
-    const DB_VERSION = 1;
-    const STORE_NAME = 'portal_store';
-
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME);
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
+    try {
+      const saved = JSON.parse(localStorage.getItem("tcs_portal_items") || "null");
+      items = Array.isArray(saved) && saved.length ? saved : [...DEFAULT_DATA];
+    } catch {
+      items = [...DEFAULT_DATA];
     }
 
-    async function dbGet(key) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const req = tx.objectStore(STORE_NAME).get(key);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
+    // Visitor counter (local)
+    let visits = parseInt(localStorage.getItem("tcs_visits") || "46", 10) + 1;
+    localStorage.setItem("tcs_visits", visits);
+    document.getElementById("bannerVisitorCount").textContent = visits;
 
-    async function dbSet(key, value) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const req = tx.objectStore(STORE_NAME).put(value, key);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    function setStorageStatus(text, isOk = true) {
-      const el = document.getElementById('storageStatus');
-      if (!el) return;
-      el.textContent = text;
-      el.style.color = isOk ? 'var(--green)' : 'var(--gold)';
-    }
-
-    async function loadState() {
-      try {
-        const [savedData, savedMenus, savedFeedback, savedBanner] = await Promise.all([
-          dbGet(STORAGE_KEYS.DATA),
-          dbGet(STORAGE_KEYS.MENUS),
-          dbGet(STORAGE_KEYS.FEEDBACK),
-          dbGet(STORAGE_KEYS.BANNER)
-        ]);
-
-        // Fallback to localStorage for migration if IndexedDB is empty
-        DATA = savedData || JSON.parse(localStorage.getItem(STORAGE_KEYS.DATA)) || [...DEFAULT_DATA];
-        customMenus = savedMenus || JSON.parse(localStorage.getItem(STORAGE_KEYS.MENUS)) || [];
-        feedbacks = savedFeedback || JSON.parse(localStorage.getItem(STORAGE_KEYS.FEEDBACK)) || [...DEFAULT_FEEDBACKS];
-
-        const banner = savedBanner || JSON.parse(localStorage.getItem(STORAGE_KEYS.BANNER));
-        if (banner) applyBanner(banner);
-
-        let visits = parseInt(localStorage.getItem(STORAGE_KEYS.VISITORS) || '0', 10) + 1;
-        localStorage.setItem(STORAGE_KEYS.VISITORS, String(visits));
-        document.getElementById('bannerVisitorCount').textContent = visits;
-        setStorageStatus('● Auto-Saved (Safe)');
-      } catch (e) {
-        DATA = [...DEFAULT_DATA];
-        customMenus = [];
-        feedbacks = [...DEFAULT_FEEDBACKS];
-        setStorageStatus('● Local Mode', false);
-      }
-    }
-
-    async function saveData() {
-      setStorageStatus('● Saving...', false);
-      try {
-        await dbSet(STORAGE_KEYS.DATA, DATA);
-        // Keep a lightweight backup in localStorage only if small
-        try { localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(DATA)); } catch (_) {}
-        setStorageStatus('● Auto-Saved (Safe)');
-      } catch (e) {
-        setStorageStatus('● Save Error', false);
-        showToast('Could not save data in browser storage.', '#ef4444');
-      }
-    }
-
-    function showToast(msg, color = 'var(--green)') {
-      const t = document.getElementById('toast');
+    function showToast(msg) {
+      const t = document.getElementById("toast");
       t.textContent = msg;
-      t.style.background = color;
-      t.style.display = 'block';
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 2600);
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function toggleMenu(open) {
-      document.getElementById('sideMenu').classList.toggle('open', open);
-      document.getElementById('menuOverlay').classList.toggle('open', open);
-    }
-
-    function getAllTabs() {
-      return [...BASE_TABS, ...customMenus.map(m => m.id)];
-    }
-
-    function openTab(tab) {
-      currentTab = tab;
-      toggleMenu(false);
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      const sec = document.getElementById('sec-' + tab);
-      if (sec) sec.classList.add('active');
-
-      document.querySelectorAll('.menu-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
-
-      const customMeta = customMenus.find(m => m.id === tab);
-      document.getElementById('sectionTitle').textContent =
-        TAB_TITLES[tab] || (customMeta ? `${customMeta.icon} ${customMeta.name}` : tab);
-
-      const tabs = getAllTabs();
-      const idx = tabs.indexOf(tab);
-      document.getElementById('prevTabBtn').disabled = idx <= 0;
-      document.getElementById('nextTabBtn').disabled = idx >= tabs.length - 1;
-
-      document.getElementById('searchInput').value = '';
-      renderCurrentTab();
-    }
-
-    function stepTab(dir) {
-      const tabs = getAllTabs();
-      const idx = tabs.indexOf(currentTab) + dir;
-      if (idx >= 0 && idx < tabs.length) openTab(tabs[idx]);
-    }
-
-    function renderCurrentTab(query = '') {
-      const q = query.trim().toLowerCase();
-      if (currentTab === 'home') {
-        renderHomeMenu();
-      } else if (currentTab === 'feedback') {
-        renderFeedbacks();
-      } else if (currentTab !== 'about') {
-        renderItems(currentTab, q, null);
-      }
-      refreshBulkFolderDropdown();
-    }
-
-    function filterItems(query) {
-      renderCurrentTab(query);
-    }
-
-    function renderItems(type, query = '', folder = null) {
-      const grid = document.getElementById('grid-' + type);
-      if (!grid) return;
-
-      const items = DATA
-        .map((item, idx) => ({ item, idx }))
-        .filter(({ item }) => item.type === type)
-        .filter(({ item }) => !folder || (item.category || 'General') === folder)
-        .filter(({ item }) => {
-          if (!query) return true;
-          const haystack = `${item.title || ''} ${item.category || ''} ${item.body || ''} ${item.sanskrit || ''}`.toLowerCase();
-          return haystack.includes(query);
-        });
-
-      if (items.length === 0) {
-        grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:28px 0;">No items found in this section yet.</p>`;
-        return;
-      }
-
-      grid.innerHTML = items.map(({ item, idx }) => {
-        const safeTitle = escapeHtml(item.title || 'Untitled');
-        const safeCat = escapeHtml(item.category || 'General');
-        const safeBody = escapeHtml(item.body || '');
-        const safeSanskrit = escapeHtml(item.sanskrit || '');
-        const safeSrc = escapeHtml(item.src || '');
-
-        let mediaHtml = '';
-        if (type === 'photos' && item.src) {
-          mediaHtml = `<img src="${safeSrc}" alt="${safeTitle}" onclick="openImgModal('${safeSrc}')" onerror="this.style.display='none'">`;
-        } else if (type === 'audio' && item.src) {
-          mediaHtml = `<div style="padding:12px 14px 0;"><audio controls style="width:100%;" src="${safeSrc}"></audio></div>`;
+    // === 2. Auto-Load banner.json ===
+    async function autoLoadBanner() {
+      try {
+        const res = await fetch("banner.json?v=" + Date.now());
+        if (!res.ok) return;
+        const b = await res.json();
+        if (b.greeting) document.getElementById("bannerGreeting").textContent = b.greeting;
+        if (b.title) document.getElementById("bannerTitle").textContent = b.title;
+        if (b.subtitle) document.getElementById("bannerSub").textContent = b.subtitle;
+        if (b.bgImage) {
+          document.getElementById("welcomeBanner").style.backgroundImage = `url('${b.bgImage}')`;
         }
-
-        let bodyHtml = '';
-        if (item.sanskrit) {
-          bodyHtml += `<div class="mantra-text" dir="auto">${safeSanskrit}</div>`;
-        }
-        if (type === 'prompts') {
-          bodyHtml += `<div class="prompt-box" dir="auto">${safeBody}</div>`;
-        } else if (safeBody) {
-          bodyHtml += `<p dir="auto">${safeBody}</p>`;
-        }
-
-        let actionBtns = '';
-        if (type === 'photos' && item.src) {
-          const dlName = `${safeTitle.replace(/[^a-zA-Z0-9\u0900-\u097F]+/g, '_').replace(/^_|_$/g, '') || 'wallpaper'}_by_tcs_studio.jpg`;
-          actionBtns += `<button class="btn btn-view" onclick="openImgModal('${safeSrc}')">🔍 View</button>`;
-          actionBtns += `<a class="btn btn-dl" href="${safeSrc}" download="${dlName}">⬇ Download</a>`;
-        } else if (type === 'prompts') {
-          actionBtns += `<button class="btn btn-copy" onclick="copyText(DATA[${idx}].body + '\\n\\n— by tcs_studio (@tcs_studio_)', 'Prompt copied!')">📋 Copy Prompt</button>`;
-        } else if (type === 'mantras') {
-          actionBtns += `<button class="btn btn-copy" onclick="copyText((DATA[${idx}].sanskrit || '') + '\\n\\n' + (DATA[${idx}].body || '') + '\\n\\n— by tcs_studio (@tcs_studio_)', 'Mantra copied!')">📋 Copy Mantra</button>`;
-        } else if (type === 'audio' && item.src) {
-          const audioName = `${safeTitle.replace(/[^a-zA-Z0-9\u0900-\u097F]+/g, '_').replace(/^_|_$/g, '') || 'audio'}_by_tcs_studio.mp3`;
-          actionBtns += `<a class="btn btn-dl" href="${safeSrc}" download="${audioName}">⬇ Download MP3</a>`;
-        } else if (type === 'blogs') {
-          actionBtns += `<button class="btn btn-copy" onclick="copyText(DATA[${idx}].title + '\\n\\n' + DATA[${idx}].body + '\\n\\n— by tcs_studio (@tcs_studio_)', 'Blog copied!')">📋 Copy Text</button>`;
-        }
-
-        return `
-          <div class="card">
-            ${mediaHtml}
-            <div class="card-body">
-              <span class="badge ${type === 'mantras' ? 'gold' : ''}">${safeCat}</span>
-              <h3 dir="auto">${safeTitle}</h3>
-              ${bodyHtml}
-              <div class="actions">${actionBtns}</div>
-              <div class="admin-item-btns">
-                <button class="btn btn-edit" onclick="editItem(${idx})">✏️ Edit</button>
-                <button class="btn btn-del" onclick="deleteItem(${idx})">🗑️ Delete</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      } catch {}
     }
 
-    function refreshBulkFolderDropdown() {
-      const sel = document.getElementById('bulkFolderSelect');
-      if (!sel) return;
-      const folders = [...new Set(DATA.filter(i => i.type === 'photos').map(i => i.category || 'Daily'))];
-      sel.innerHTML = `<option value="">-- Choose Existing Folder --</option>` +
-        folders.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
-    }
-
-    function syncBulkFolder(val) {
-      if (val) document.getElementById('bulkFolderNew').value = val;
-    }
-
-    function openImgModal(src) {
-      document.getElementById('modalImg').src = src;
-      document.getElementById('imgModal').classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function copyText(text, msg = 'Copied!') {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
-      } else {
-        fallbackCopy(text, msg);
-      }
-    }
-
-    function fallbackCopy(text, msg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast(msg); } catch (_) { showToast('Copy failed', '#ef4444'); }
-      document.body.removeChild(ta);
-    }
-
-    // Admin Auth & Panel Controls
-    const ADMIN_EMAIL = 'ashiwalkanhaiya@gmail.com';
-
-    function handleAdminClick() {
-      if (!isAdmin) {
-        document.getElementById('adminEmailInput').value = '';
-        document.getElementById('adminPassInput').value = '';
-        document.getElementById('loginModal').classList.add('open');
-      } else {
-        const panel = document.getElementById('adminPanel');
-        const isOpen = panel.classList.toggle('show');
-        document.body.classList.toggle('admin-panel-open', isOpen);
-      }
-    }
-
-    function verifyAdmin() {
-      const email = document.getElementById('adminEmailInput').value.trim().toLowerCase();
-      const pass = document.getElementById('adminPassInput').value;
-      const savedPass = localStorage.getItem(STORAGE_KEYS.PASS) || 'admin123';
-
-      if (email === ADMIN_EMAIL && pass === savedPass) {
-        isAdmin = true;
-        document.body.classList.add('is-admin', 'admin-panel-open');
-        const btn = document.getElementById('adminToggleBtn');
-        btn.classList.add('logged-in');
-        btn.textContent = '🛠️ Admin Panel';
-        document.getElementById('adminPanel').classList.add('show');
-        closeModal('loginModal');
-        showToast('Welcome Admin!');
-        renderManageList();
-      } else {
-        showToast('Invalid Email or Password!', '#ef4444');
-      }
-    }
-
-    function logoutAdmin() {
-      isAdmin = false;
-      document.body.classList.remove('is-admin', 'admin-panel-open');
-      const btn = document.getElementById('adminToggleBtn');
-      btn.classList.remove('logged-in');
-      btn.textContent = '🔐 Admin';
-      document.getElementById('adminPanel').classList.remove('show');
-      showToast('Logged out successfully.');
-    }
-
-    function openAdminPane(pane) {
-      document.querySelectorAll('.admin-tab-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.apane === pane);
-      });
-      document.querySelectorAll('.admin-pane').forEach(p => p.classList.remove('active'));
-
-      if (['photos', 'prompts', 'mantras', 'blogs', 'audio'].includes(pane)) {
-        document.getElementById('apane-editor').classList.add('active');
-        document.getElementById('itemType').value = pane;
-        updateFormFields();
-      } else {
-        const target = document.getElementById('apane-' + pane);
-        if (target) target.classList.add('active');
-        if (pane === 'manage') renderManageList();
-      }
-    }
-
-    function updateFormFields() {
-      const type = document.getElementById('itemType').value;
-      const headings = {
-        photos: '➕ Upload HD Photo',
-        prompts: '➕ Add AI Prompt',
-        mantras: '➕ Add Sanskrit Mantra',
-        blogs: '➕ Add Blog Post',
-        audio: '➕ Add Audio / MP3'
-      };
-      document.getElementById('formHeading').textContent = headings[type] || '➕ Add Item';
-      document.getElementById('field-src').style.display = (type === 'photos' || type === 'audio' || type === 'prompts') ? 'block' : 'none';
-      document.getElementById('bulkUploadBox').style.display = (type === 'photos') ? 'block' : 'none';
-      document.getElementById('field-sanskrit').style.display = (type === 'mantras') ? 'block' : 'none';
-    }
-
-    function handleFileSelect(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        document.getElementById('itemSrc').value = e.target.result;
-        showToast('Photo loaded! Click Save Item.');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function handleBulkUpload() {
-      const files = document.getElementById('bulkFiles').files;
-      if (!files || !files.length) return showToast('Select photos first!', '#ef4444');
-      const folder = document.getElementById('bulkFolderNew').value.trim() || document.getElementById('bulkFolderSelect').value || 'Daily';
-
-      const readPromises = Array.from(files).map(file => new Promise(resolve => {
-        const reader = new FileReader();
-        reader.onload = (e) => resolve({
-          type: 'photos',
-          title: file.name.replace(/\.[^.]+$/, ''),
-          category: folder,
-          src: e.target.result,
-          body: ''
-        });
-        reader.readAsDataURL(file);
-      }));
-
-      const newItems = await Promise.all(readPromises);
-      DATA.unshift(...newItems);
-      await saveData();
-      document.getElementById('bulkFiles').value = '';
-      renderCurrentTab();
-      renderManageList();
-      showToast(`Uploaded ${newItems.length} photos to "${folder}"!`);
-    }
-
-    async function saveItem() {
-      const editIdx = parseInt(document.getElementById('editIndex').value, 10);
-      const item = {
-        type: document.getElementById('itemType').value,
-        title: document.getElementById('itemTitle').value.trim() || 'Untitled',
-        category: document.getElementById('itemCategory').value.trim() || 'General',
-        src: document.getElementById('itemSrc').value.trim(),
-        sanskrit: document.getElementById('itemSanskrit').value.trim(),
-        body: document.getElementById('itemBody').value.trim()
-      };
-
-      if (editIdx >= 0 && editIdx < DATA.length) {
-        DATA[editIdx] = item;
-        showToast('Item updated!');
-      } else {
-        DATA.unshift(item);
-        showToast('Item saved!');
-      }
-      await saveData();
-      resetForm();
-      renderCurrentTab();
-      renderManageList();
-    }
-
-    function editItem(idx) {
-      const item = DATA[idx];
-      if (!item) return;
-      document.getElementById('editIndex').value = idx;
-      document.getElementById('itemType').value = item.type;
-      document.getElementById('itemTitle').value = item.title || '';
-      document.getElementById('itemCategory').value = item.category || '';
-      document.getElementById('itemSrc').value = item.src || '';
-      document.getElementById('itemSanskrit').value = item.sanskrit || '';
-      document.getElementById('itemBody').value = item.body || '';
-      openAdminPane(item.type);
-      document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    async function deleteItem(idx) {
-      DATA.splice(idx, 1);
-      await saveData();
-      renderCurrentTab();
-      renderManageList();
-      showToast('Item deleted.');
-    }
-
-    function resetForm() {
-      document.getElementById('editIndex').value = '-1';
-      document.getElementById('itemTitle').value = '';
-      document.getElementById('itemCategory').value = '';
-      document.getElementById('itemSrc').value = '';
-      document.getElementById('itemSanskrit').value = '';
-      document.getElementById('itemBody').value = '';
-      document.getElementById('itemFile').value = '';
-    }
-
-    function renderManageList() {
-      const container = document.getElementById('managePostsList');
-      if (!container) return;
-      const filter = document.getElementById('manageFilterType').value;
-      const rows = DATA
-        .map((item, idx) => ({ item, idx }))
-        .filter(({ item }) => filter === 'all' || item.type === filter);
-
-      container.innerHTML = rows.length
-        ? rows.map(({ item, idx }) => `
-          <div class="manage-row">
-            <div class="manage-info">
-              <div class="manage-title">${escapeHtml(item.title)}</div>
-              <div class="manage-meta">${escapeHtml(item.type)} • ${escapeHtml(item.category || 'General')}</div>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-edit" style="flex:none; padding:6px 12px;" onclick="editItem(${idx})">Edit</button>
-              <button class="btn btn-del" style="flex:none; padding:6px 12px;" onclick="deleteItem(${idx})">Delete</button>
-            </div>
-          </div>
-        `).join('')
-        : `<p style="color:var(--muted); font-size:13px;">No posts found.</p>`;
-    }
-
-    function renderHomeMenu() {
-      const grid = document.getElementById('homeMenuGrid');
-      if (!grid) return;
-      const baseCards = [
-        { id: 'photos', icon: '🖼️', title: 'HD Photos', sub: 'View & download all uploaded photos' },
-        { id: 'prompts', icon: '🤖', title: 'AI Prompts', sub: 'Copy ready-to-use creative prompts' },
-        { id: 'mantras', icon: '🕉️', title: 'Sanskrit Mantras', sub: 'Sacred mantras with meanings' },
-        { id: 'blogs', icon: '📝', title: 'Blogs', sub: 'Latest updates & articles' },
-        { id: 'audio', icon: '🎵', title: 'Audio / MP3', sub: 'Listen & download tracks' },
-        { id: 'feedback', icon: '⭐', title: 'Rating & Feedback', sub: 'Share your thoughts with us' },
-        { id: 'about', icon: 'ℹ️', title: 'About Us', sub: 'Official portal info' }
-      ];
-      const customCards = customMenus.map(m => ({
-        id: m.id,
-        icon: m.icon || '📁',
-        title: m.name,
-        sub: 'Open collection'
-      }));
-      grid.innerHTML = [...baseCards, ...customCards].map(c => `
-        <div class="home-menu-card" onclick="openTab('${c.id}')">
-          <div class="home-menu-icon">${escapeHtml(c.icon)}</div>
-          <div>
-            <div class="home-menu-title">${escapeHtml(c.title)}</div>
-            <div class="home-menu-sub">${escapeHtml(c.sub)}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function applyBanner(b) {
-      if (b.greeting) document.getElementById('bannerGreeting').textContent = b.greeting;
-      if (b.title) document.getElementById('bannerTitle').textContent = b.title;
-      if (b.sub) document.getElementById('bannerSub').textContent = b.sub;
-      if (b.bg) document.getElementById('welcomeBanner').style.backgroundImage = `url('${b.bg}')`;
-    }
-
-    async function saveBannerSettings() {
-      const b = {
-        greeting: document.getElementById('banGreetingInput').value.trim(),
-        title: document.getElementById('banTitleInput').value.trim(),
-        sub: document.getElementById('banSubInput').value.trim(),
-        bg: document.getElementById('banBgInput').value.trim()
-      };
-      await dbSet(STORAGE_KEYS.BANNER, b);
-      localStorage.setItem(STORAGE_KEYS.BANNER, JSON.stringify(b));
-      applyBanner(b);
-      showToast('Banner updated & saved permanently!');
-    }
-
-    function handleBannerFileSelect(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        document.getElementById('banBgInput').value = e.target.result;
-        showToast('Wallpaper loaded! Click Update Banner.');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function changeAdminPassword() {
-      const newPass = document.getElementById('newAdminPass').value.trim();
-      const confirmPass = document.getElementById('confirmAdminPass').value.trim();
-      if (!newPass) return showToast('Enter a new password!', '#ef4444');
-      if (newPass !== confirmPass) return showToast('Passwords do not match!', '#ef4444');
-      localStorage.setItem(STORAGE_KEYS.PASS, newPass);
-      document.getElementById('newAdminPass').value = '';
-      document.getElementById('confirmAdminPass').value = '';
-      showToast('Admin password updated successfully!');
-    }
-
-    async function addCustomMenuSection() {
-      const icon = document.getElementById('newMenuIcon').value.trim() || '📁';
-      const name = document.getElementById('newMenuName').value.trim();
-      if (!name) return showToast('Enter a menu name!', '#ef4444');
-      const id = 'custom_' + name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-      if (customMenus.some(m => m.id === id)) return showToast('This menu already exists!', '#ef4444');
-      customMenus.push({ id, icon, name });
-      await dbSet(STORAGE_KEYS.MENUS, customMenus);
-      localStorage.setItem(STORAGE_KEYS.MENUS, JSON.stringify(customMenus));
-      document.getElementById('newMenuIcon').value = '';
-      document.getElementById('newMenuName').value = '';
-      renderCustomMenus();
-      renderHomeMenu();
-      showToast(`Added "${name}" to menu!`);
-    }
-
-    // === GitHub PHOTOS Folder Auto-Load ===
+    // === 3. GitHub `photos` Folder Auto-Load ===
     async function autoLoadGitHubPhotos() {
       const apiUrl = "https://api.github.com/repos/Kanhaiya227/Ashiwal_clouds/contents/photos";
       try {
-        const response = await fetch(apiUrl);
-        if (!response.ok) return;
-        const files = await response.json();
-        const imageFiles = files.filter(file =>
-          file.type === "file" && /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error("GitHub API status " + res.status);
+        const files = await res.json();
+
+        const imageFiles = files.filter(f =>
+          f.type === "file" && /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name)
         );
 
-        const existingSrcs = new Set(DATA.map(i => i.src));
+        const existingSrcs = new Set(items.map(i => i.src));
         let added = 0;
 
-        imageFiles.forEach((file) => {
-          if (!existingSrcs.has(file.download_url)) {
-            DATA.unshift({
-              type: 'photos',
+        imageFiles.forEach((file, idx) => {
+          const url = file.download_url;
+          if (!existingSrcs.has(url)) {
+            items.unshift({
+              id: "gh_" + idx + "_" + file.name,
+              type: "photos",
               title: file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " "),
-              category: 'Devotional',
-              src: file.download_url,
-              body: ''
+              category: "Devotional",
+              src: url
             });
             added++;
           }
         });
 
-        if (added > 0) {
-          renderCurrentTab();
-          setStorageStatus(`● ${imageFiles.length} Live Photos`);
-        }
+        renderAll();
+        document.getElementById("storageStatus").textContent = `● ${imageFiles.length} Live Photos`;
       } catch (err) {
         console.warn("GitHub Auto-Load error:", err);
+        renderAll();
       }
     }
 
-    async function toggleHideFeedback(idx) {
-      if (!feedbacks[idx]) return;
-      feedbacks[idx].hidden = !feedbacks[idx].hidden;
-      await dbSet(STORAGE_KEYS.FEEDBACK, feedbacks);
-      localStorage.setItem(STORAGE_KEYS.FEEDBACK, JSON.stringify(feedbacks));
-      renderFeedbacks();
-      showToast(feedbacks[idx].hidden ? 'Feedback hidden from visitors.' : 'Feedback visible again.');
-    }
+    // === 4. Render Engine ===
+    function renderAll() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      ["photos", "prompts", "mantras", "blogs", "audio"].forEach(type => {
+        const grid = document.getElementById("grid-" + type);
+        if (!grid) return;
 
-    async function deleteFeedback(idx) {
-      feedbacks.splice(idx, 1);
-      await dbSet(STORAGE_KEYS.FEEDBACK, feedbacks);
-      localStorage.setItem(STORAGE_KEYS.FEEDBACK, JSON.stringify(feedbacks));
-      renderFeedbacks();
-      showToast('Feedback deleted.');
-    }
+        const filtered = items.filter(it => {
+          if (it.type !== type) return false;
+          if (!q) return true;
+          return (it.title || "").toLowerCase().includes(q) ||
+                 (it.category || "").toLowerCase().includes(q) ||
+                 (it.body || "").toLowerCase().includes(q);
+        });
 
-    function renderFeedbacks() {
-      const officialList = document.getElementById('feedbackOfficialList');
-      const visitorList = document.getElementById('feedbackList');
-      const canModerate = isAdmin && document.body.classList.contains('admin-panel-open');
-
-      const renderCard = ({ f, idx }) => {
-        if (f.hidden && !canModerate) return '';
-        const hiddenBadge = f.hidden ? `<span class="badge" style="background:var(--red); color:#fff; margin-left:6px;">Hidden</span>` : '';
-        return `
-          <div class="fb-item ${f.official ? 'official' : ''}" style="${f.hidden ? 'opacity:0.6;' : ''}">
-            <div class="fb-top">
-              <span class="fb-author">${escapeHtml(f.name)}${hiddenBadge}</span>
-              <span class="fb-stars">${'★'.repeat(f.stars)}${'☆'.repeat(5 - f.stars)}</span>
-            </div>
-            <div class="fb-msg" dir="auto">${escapeHtml(f.msg)}</div>
-            <div class="fb-date">${escapeHtml(f.date || '')}</div>
-            <div class="admin-item-btns" style="margin-top:8px;">
-              <button class="btn btn-view" style="flex:none; padding:5px 10px;" onclick="toggleHideFeedback(${idx})">${f.hidden ? '👁️ Unhide' : '🙈 Hide'}</button>
-              <button class="btn btn-del" style="flex:none; padding:5px 10px;" onclick="deleteFeedback(${idx})">🗑️ Delete</button>
-            </div>
-          </div>
-        `;
-      };
-
-      const mapped = feedbacks.map((f, idx) => ({ f, idx }));
-      const officialHtml = mapped.filter(x => x.f.official).map(renderCard).join('');
-      const visitorHtml = mapped.filter(x => !x.f.official).map(renderCard).join('');
-
-      officialList.innerHTML = officialHtml || `<p style="color:var(--muted); font-size:13px;">No official notes yet.</p>`;
-      visitorList.innerHTML = visitorHtml || `<p style="color:var(--muted); font-size:13px;">Be the first to leave feedback!</p>`;
-    }
-
-    function renderCustomMenus() {
-      const anchor = document.getElementById('customMenuAnchor');
-      const container = document.getElementById('customSectionsContainer');
-      const typeSelect = document.getElementById('itemType');
-
-      document.querySelectorAll('.dynamic-menu-li').forEach(el => el.remove());
-      container.innerHTML = '';
-
-      customMenus.forEach(m => {
-        const li = document.createElement('li');
-        li.className = 'dynamic-menu-li';
-        li.innerHTML = `<button class="menu-item" data-tab="${m.id}" onclick="openTab('${m.id}')">${escapeHtml(m.icon)} ${escapeHtml(m.name)}</button>`;
-        anchor.parentNode.insertBefore(li, anchor);
-
-        const sec = document.createElement('section');
-        sec.id = 'sec-' + m.id;
-        sec.className = 'section';
-        sec.innerHTML = `<div id="grid-${m.id}" class="grid"></div>`;
-        container.appendChild(sec);
-
-        if (![...typeSelect.options].some(o => o.value === m.id)) {
-          const opt = document.createElement('option');
-          opt.value = m.id;
-          opt.textContent = m.name;
-          typeSelect.appendChild(opt);
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="status-note">Is category me abhi koi item nahi hai.</div>`;
+          return;
         }
+
+        grid.innerHTML = filtered.map(it => {
+          if (type === "photos") {
+            const safeUrl = (it.src || "").replace(/'/g, "\\'");
+            const safeTitle = (it.title || "Photo").replace(/'/g, "\\'");
+            return `
+              <div class="card">
+                <img src="${it.src}" alt="${it.title}" loading="lazy" onclick="openImgModal('${safeUrl}')">
+                <div class="card-body">
+                  <h3 title="${it.title}">${it.title}</h3>
+                  <div class="icon-actions">
+                    <button class="icon-btn dl" title="Download with @tcs_studio_ tag" onclick="downloadWithTag('${safeUrl}', '${safeTitle}')">⬇</button>
+                    <button class="icon-btn sh" title="Share" onclick="sharePhoto('${safeUrl}', '${safeTitle}')">📤</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          if (type === "prompts") {
+            return `
+              <div class="card">
+                <div class="card-body">
+                  <span class="badge">${it.category || "AI Prompt"}</span>
+                  <h3>${it.title}</h3>
+                  <div class="prompt-box">${it.body || ""}</div>
+                  <div class="actions">
+                    <button class="btn btn-copy" onclick="copyText(${JSON.stringify(it.body || "")})">📋 Copy Prompt</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          if (type === "mantras") {
+            return `
+              <div class="card">
+                <div class="card-body">
+                  <span class="badge">${it.category || "Mantra"}</span>
+                  <h3>${it.title}</h3>
+                  <div class="mantra-text" style="white-space:pre-line;">${it.body || ""}</div>
+                  <div class="actions">
+                    <button class="btn btn-copy" onclick="copyText(${JSON.stringify(it.body || "")})">📋 Copy Mantra</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          if (type === "audio") {
+            return `
+              <div class="card">
+                <div class="card-body">
+                  <span class="badge">${it.category || "Audio"}</span>
+                  <h3>${it.title}</h3>
+                  <audio controls style="width:100%; margin-top:6px;">
+                    <source src="${it.src}">
+                  </audio>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="card">
+              <div class="card-body">
+                <span class="badge">${it.category || "Blog"}</span>
+                <h3>${it.title}</h3>
+                <p style="white-space:pre-line;">${it.body || ""}</p>
+              </div>
+            </div>
+          `;
+        }).join("");
       });
+      renderManageList();
     }
 
+    // === 5. Download with @tcs_studio_ Watermark & Share ===
+    async function downloadWithTag(url, title) {
+      showToast("Preparing download...");
+      const safeName = (title || "photo").replace(/[^a-zA-Z0-9_\u0900-\u097F]+/g, "_");
+      try {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.src = url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
+
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+        });
+
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+
+        const fontSize = Math.max(18, Math.round(canvas.width * 0.032));
+        ctx.font = `bold ${fontSize}px Inter, sans-serif`;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "bottom";
+        const pad = Math.round(fontSize * 0.8);
+
+        const tagText = "@tcs_studio_";
+        ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+        ctx.fillText(tagText, canvas.width - pad + 2, canvas.height - pad + 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.fillText(tagText, canvas.width - pad, canvas.height - pad);
+
+        canvas.toBlob(blob => {
+          if (!blob) throw new Error("Blob failed");
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `${safeName}_by_tcs_studio.jpg`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast("Downloaded with @tcs_studio_ tag!");
+        }, "image/jpeg", 0.95);
+      } catch {
+        window.open(url, "_blank");
+        showToast("Image opened — press & hold to save");
+      }
+    }
+
+    async function sharePhoto(url, title) {
+      const shareText = `${title} — The Creative Studio (@tcs_studio_)`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text: shareText, url });
+        } catch {}
+      } else {
+        navigator.clipboard.writeText(`${shareText}\n${url}`).then(() => {
+          showToast("Share link copied!");
+        });
+      }
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => showToast("Copied!"));
+    }
+
+    // === 6. Full-Size Photo Viewer + Step-by-Step History ===
+    function openImgModal(src) {
+      currentPhotoList = items.filter(it => it.type === "photos");
+      currentPhotoIndex = currentPhotoList.findIndex(it => it.src === src);
+      document.getElementById("modalImg").src = src;
+      document.getElementById("imgModal").classList.add("open");
+
+      if (!history.state || history.state.modal !== "img") {
+        history.pushState({ tab: currentTab, modal: "img", src }, "", "#photo");
+      }
+    }
+
+    function stepPhoto(dir) {
+      if (!currentPhotoList.length) return;
+      currentPhotoIndex = (currentPhotoIndex + dir + currentPhotoList.length) % currentPhotoList.length;
+      document.getElementById("modalImg").src = currentPhotoList[currentPhotoIndex].src;
+    }
+
+    function downloadCurrentModalPhoto() {
+      const p = currentPhotoList[currentPhotoIndex];
+      if (p) downloadWithTag(p.src, p.title || "photo");
+    }
+
+    function shareCurrentModalPhoto() {
+      const p = currentPhotoList[currentPhotoIndex];
+      if (p) sharePhoto(p.src, p.title || "Photo");
+    }
+
+    function closeModalWithHistory() {
+      const modal = document.getElementById("imgModal");
+      if (modal.classList.contains("open")) {
+        modal.classList.remove("open");
+        if (history.state && history.state.modal === "img") {
+          history.back();
+        }
+      }
+    }
+
+    // === 7. Navigation & History ===
+    function toggleMenu(open) {
+      document.getElementById("sideMenu").classList.toggle("open", open);
+      document.getElementById("menuOverlay").classList.toggle("open", open);
+    }
+
+    function openTab(tab, fromPop = false) {
+      currentTab = tab;
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("sec-" + tab).classList.add("active");
+      document.querySelectorAll(".menu-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("sectionTitle").textContent = TAB_TITLES[tab] || tab;
+      const idx = TABS.indexOf(tab);
+      document.getElementById("prevTabBtn").disabled = idx <= 0;
+      document.getElementById("nextTabBtn").disabled = idx >= TABS.length - 1;
+      toggleMenu(false);
+
+      if (!fromPop) {
+        history.pushState({ tab, modal: null }, "", "#" + tab);
+      }
+    }
+
+    function stepTab(dir) {
+      const idx = TABS.indexOf(currentTab) + dir;
+      if (idx >= 0 && idx < TABS.length) openTab(TABS[idx]);
+    }
+
+    window.addEventListener("popstate", (e) => {
+      const modal = document.getElementById("imgModal");
+      const st = e.state;
+      if (st && st.modal === "img" && st.src) {
+        document.getElementById("modalImg").src = st.src;
+        modal.classList.add("open");
+        return;
+      } else {
+        modal.classList.remove("open");
+      }
+      if (st && st.tab) openTab(st.tab, true);
+    });
+
+    // === 8. Admin Panel ===
+    function handleAdminClick() {
+      if (isAdmin) {
+        document.getElementById("adminPanel").classList.toggle("show");
+      } else {
+        document.getElementById("loginModal").classList.add("open");
+      }
+    }
+    function verifyAdmin() {
+      const pass = document.getElementById("adminPassInput").value;
+      const savedPass = localStorage.getItem("tcs_admin_pass") || "1234";
+      if (pass === savedPass) {
+        isAdmin = true;
+        document.getElementById("adminToggleBtn").classList.add("logged-in");
+        document.getElementById("adminToggleBtn").textContent = "⚙️ Admin Open";
+        document.getElementById("adminPanel").classList.add("show");
+        document.getElementById("loginModal").classList.remove("open");
+        showToast("Admin login successful!");
+      } else {
+        showToast("Galat password!");
+      }
+    }
+    function logoutAdmin() {
+      isAdmin = false;
+      document.getElementById("adminPanel").classList.remove("show");
+      document.getElementById("adminToggleBtn").classList.remove("logged-in");
+      document.getElementById("adminToggleBtn").textContent = "🔐 Admin";
+    }
+    function openAdminPane(pane, btn) {
+      document.querySelectorAll(".admin-pane").forEach(p => p.classList.remove("active"));
+      document.getElementById("apane-" + pane).classList.add("active");
+      document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function saveItem() {
+      const type = document.getElementById("itemType").value;
+      const title = document.getElementById("itemTitle").value.trim();
+      const category = document.getElementById("itemCategory").value.trim() || "General";
+      const src = document.getElementById("itemSrc").value.trim();
+      const body = document.getElementById("itemBody").value.trim();
+      if (!title) return showToast("Title zaroori hai!");
+      items.unshift({ id: "loc_" + Date.now(), type, title, category, src, body });
+      localStorage.setItem("tcs_portal_items", JSON.stringify(items));
+      resetForm();
+      renderAll();
+      showToast("Item saved locally!");
+    }
+    function resetForm() {
+      document.getElementById("itemTitle").value = "";
+      document.getElementById("itemCategory").value = "";
+      document.getElementById("itemSrc").value = "";
+      document.getElementById("itemBody").value = "";
+    }
+    function renderManageList() {
+      const box = document.getElementById("managePostsList");
+      if (!box) return;
+      box.innerHTML = items.map((it, idx) => `
+        <div class="manage-row">
+          <div class="manage-info">
+            <span class="manage-title">${it.title}</span>
+            <span class="manage-meta">${it.type} • ${it.category || ""}</span>
+          </div>
+          <button class="btn btn-del" style="flex:none; padding:6px 12px;" onclick="deleteItem(${idx})">Delete</button>
+        </div>
+      `).join("");
+    }
+    function deleteItem(idx) {
+      items.splice(idx, 1);
+      localStorage.setItem("tcs_portal_items", JSON.stringify(items));
+      renderAll();
+      showToast("Deleted!");
+    }
+    function changeAdminPassword() {
+      const np = document.getElementById("newAdminPass").value.trim();
+      if (!np) return showToast("Naya password likhein!");
+      localStorage.setItem("tcs_admin_pass", np);
+      document.getElementById("newAdminPass").value = "";
+      showToast("Password updated!");
+    }
     function copyExportCode() {
-      copyText(`const DEFAULT_DATA = ${JSON.stringify(DATA, null, 2)};`, 'DATA code copied!');
+      const code = "const DEFAULT_DATA = " + JSON.stringify(items.filter(i => !String(i.id).startsWith("gh_")), null, 2) + ";";
+      navigator.clipboard.writeText(code).then(() => showToast("DEFAULT_DATA copied!"));
     }
 
-    // Feedback
-    function setRating(val) {
-      selectedRating = val;
-      document.querySelectorAll('#starPicker span').forEach(s => {
-        s.classList.toggle('active', parseInt(s.dataset.val, 10) <= val);
+    // === 9. Feedback ===
+    function setRating(n) {
+      selectedStars = n;
+      document.querySelectorAll("#starPicker span").forEach(s => {
+        s.classList.toggle("active", Number(s.dataset.v) <= n);
       });
     }
-
-    async function submitFeedback() {
-      const name = document.getElementById('fbName').value.trim() || 'Anonymous';
-      const msg = document.getElementById('fbMessage').value.trim();
-      if (!msg) return showToast('Please write a message!', '#ef4444');
-      feedbacks.unshift({
-        name,
-        stars: selectedRating,
-        msg,
-        date: new Date().toLocaleDateString(),
-        official: isAdmin
-      });
-      await dbSet(STORAGE_KEYS.FEEDBACK, feedbacks);
-      localStorage.setItem(STORAGE_KEYS.FEEDBACK, JSON.stringify(feedbacks));
-      document.getElementById('fbName').value = '';
-      document.getElementById('fbMessage').value = '';
+    function submitFeedback() {
+      const name = document.getElementById("fbName").value.trim() || "Visitor";
+      const msg = document.getElementById("fbMsg").value.trim();
+      if (!msg) return showToast("Feedback message likhein!");
+      const list = JSON.parse(localStorage.getItem("tcs_feedbacks") || "[]");
+      list.unshift({ name, msg, stars: selectedStars, date: new Date().toLocaleDateString("en-IN") });
+      localStorage.setItem("tcs_feedbacks", JSON.stringify(list));
+      document.getElementById("fbName").value = "";
+      document.getElementById("fbMsg").value = "";
       renderFeedbacks();
-      showToast('Thank you for your feedback!');
+      showToast("Thanks for your feedback!");
+    }
+    function renderFeedbacks() {
+      const box = document.getElementById("feedbackList");
+      const list = JSON.parse(localStorage.getItem("tcs_feedbacks") || "[]");
+      box.innerHTML = list.map(f => `
+        <div class="fb-item">
+          <div class="fb-top">
+            <span class="fb-author">${f.name}</span>
+            <span class="fb-stars">${"★".repeat(f.stars)}</span>
+          </div>
+          <div class="fb-msg">${f.msg}</div>
+          <div class="fb-date">${f.date}</div>
+        </div>
+      `).join("");
     }
 
-    // Initialize asynchronously so IndexedDB loads before rendering
-    (async function initApp() {
-      await loadState();
-      renderCustomMenus();
-      openTab('photos');
+    // === 10. Init ===
+    window.addEventListener("DOMContentLoaded", () => {
+      openTab("photos", true);
+      history.replaceState({ tab: "photos", modal: null }, "", "#photos");
+      renderFeedbacks();
+      autoLoadBanner();
       autoLoadGitHubPhotos();
-    })();
+    });
   </script>
 </body>
 </html>
