@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Creative Studio (@tcs_studio_) — Official Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --accent: #0284c7;
+      --red: #dc2626;
+      --gold: #d97706;
+      --green: #16a34a;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .menu-toggle {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      font-size: 19px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--red);
+      background: #fff;
+    }
+    .brand-text h1 { font-size: 18px; font-weight: 700; color: var(--text); letter-spacing: -0.2px; }
+    .brand-text h1 span { color: var(--red); }
+    .verified-tick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .storage-pill {
+      font-size: 11.5px;
+      color: #15803d;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .brand-text p { font-size: 12px; color: var(--muted); }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .admin-btn {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-btn.logged-in { background: var(--green); color: #ffffff; border-color: var(--green); }
+
+    /* Side Drawer Menu */
+    .menu-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 150; }
+    .menu-overlay.open { display: block; }
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: -290px;
+      width: 270px;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid var(--border);
+      z-index: 160;
+      transition: left 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px;
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.08);
+    }
+    .side-menu.open { left: 0; }
+    .side-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .side-menu-header h2 { font-size: 16px; font-weight: 700; color: var(--accent); }
+    .close-menu { background: transparent; color: var(--muted); border: none; font-size: 20px; cursor: pointer; }
+    .menu-list { display: flex; flex-direction: column; gap: 6px; list-style: none; overflow-y: auto; }
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #334155;
+      border: 1px solid transparent;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .menu-item:hover { background: #f1f5f9; color: var(--text); }
+    .menu-item.active { background: var(--accent); color: #ffffff; }
+    .menu-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Welcome Banner */
+    .welcome-banner {
+      max-width: 1120px;
+      width: calc(100% - 32px);
+      margin: 18px auto 0;
+      border-radius: 16px;
+      padding: 34px 24px;
+      text-align: center;
+      background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.16);
+    }
+    .welcome-banner::before { content: ""; position: absolute; inset: 0; background: rgba(15, 23, 42, 0.45); }
+    .welcome-banner-content { position: relative; z-index: 1; }
+    .welcome-greeting { font-size: 13px; font-weight: 700; color: #fde68a; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .welcome-title { font-size: 26px; font-weight: 800; color: #ffffff; margin-bottom: 6px; letter-spacing: -0.3px; }
+    .welcome-sub { font-size: 14.5px; color: #f1f5f9; }
+    .visitor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Admin Panel */
+    .admin-panel { display: none; max-width: 1120px; width: 100%; margin: 18px auto 0; padding: 0 16px; }
+    .admin-panel.show { display: block; }
+    .admin-card {
+      background: #ffffff;
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .admin-card h2 { font-size: 16px; font-weight: 700; color: #b45309; margin-bottom: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--accent); background: #ffffff; }
+    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .admin-nav { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    @media (min-width: 720px) { .admin-nav { flex-direction: row; flex-wrap: wrap; } }
+    .admin-tab-btn {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .admin-tab-btn.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .admin-pane { display: none; }
+    .admin-pane.active { display: block; }
+    .manage-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; }
+    .manage-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      flex-wrap: wrap;
+    }
+    .manage-info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 180px; }
+    .manage-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    .manage-meta { font-size: 12px; color: var(--muted); }
+
+    /* Top Bar Navigation */
+    .top-bar { max-width: 1120px; width: 100%; margin: 18px auto 0; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+    .nav-strip { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-arrows { display: flex; gap: 6px; align-items: center; }
+    .nav-btn {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .current-title { font-size: 19px; font-weight: 700; color: var(--text); letter-spacing: -0.2px; }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 14.5px;
+      outline: none;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* Main Content */
+    main { max-width: 1120px; width: 100%; margin: 18px auto 40px; padding: 0 16px; flex: 1; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+
+    /* Item Cards */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: top;
+      background: #e2e8f0;
+      cursor: zoom-in;
+    }
+    .card-body { padding: 15px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; color: var(--text); }
+    .card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; flex: 1; }
+    .prompt-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.6;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .mantra-text {
+      font-size: 16.5px;
+      color: #92400e;
+      font-weight: 600;
+      background: #fffbeb;
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--gold);
+      line-height: 1.8;
+    }
+
+    /* Buttons */
+    .actions { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .btn {
+      flex: 1;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-dl { background: var(--green); color: #ffffff; }
+    .btn-copy { background: var(--accent); color: #ffffff; }
+    .btn-view { background: #f1f5f9; color: var(--text); border: 1px solid #cbd5e1; }
+    .btn-edit { background: #f59e0b; color: #0f172a; }
+    .btn-del { background: var(--red); color: #ffffff; }
+    .admin-item-btns { display: none; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
+    body.is-admin.admin-panel-open .admin-item-btns { display: flex; }
+
+    /* About Card */
+    .about-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      max-width: 760px;
+      margin: 10px auto;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .about-logo {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--red);
+      background: #fff;
+      margin-bottom: 14px;
+    }
+    .about-card h2 { font-size: 24px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .about-credit { font-size: 13.5px; color: #b45309; font-weight: 700; margin-bottom: 14px; }
+    .about-card p { font-size: 14.5px; color: var(--muted); line-height: 1.75; max-width: 560px; margin: 0 auto 22px; }
+    .insta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 24px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Feedback */
+    .feedback-wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .feedback-form-card { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .star-picker { display: flex; gap: 6px; font-size: 26px; cursor: pointer; margin-bottom: 12px; }
+    .star-picker span { color: #cbd5e1; }
+    .star-picker span.active { color: #f59e0b; }
+    .fb-item { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 15px; }
+    .fb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .fb-author { font-weight: 700; color: var(--accent); font-size: 14px; }
+    .fb-stars { color: #f59e0b; font-size: 13.5px; }
+    .fb-msg { font-size: 14px; color: var(--text); }
+    .fb-date { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal.open { display: flex; }
+    .modal img { max-width: 95%; max-height: 80vh; border-radius: 10px; }
+    .login-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 350px;
+      width: 100%;
+      text-align: center;
+    }
+    .login-box h3 { color: var(--text); font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+    .modal-close {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-note {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+      grid-column: 1 / -1;
+    }
+
+    footer { border-top: 1px solid var(--border); background: #ffffff; padding: 20px 16px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--green);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      display: none;
+      z-index: 1000;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <button class="menu-toggle" onclick="toggleMenu(true)" title="Menu">☰</button>
+      <div class="brand">
+        <img src="logo.png" alt="The Creative Studio" class="logo-img" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <h1>The Creative <span>Studio</span><span class="verified-tick" title="Official Verified Page">✓</span></h1>
+          <p>Official Portal • @tcs_studio_</p>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="storageStatus" class="storage-pill">● Auto-Load Active</span>
+      <button id="adminToggleBtn" class="admin-btn" onclick="handleAdminClick()">🔐 Admin</button>
+    </div>
+  </header>
+
+  <!-- Side Menu -->
+  <div id="menuOverlay" class="menu-overlay" onclick="toggleMenu(false)"></div>
+  <nav id="sideMenu" class="side-menu">
+    <div class="side-menu-header">
+      <h2>Main Menu</h2>
+      <button class="close-menu" onclick="toggleMenu(false)">✕</button>
+    </div>
+    <ul class="menu-list">
+      <li><button class="menu-item active" data-tab="photos" onclick="openTab('photos')">🖼️ HD Photos (Home)</button></li>
+      <li><button class="menu-item" data-tab="prompts" onclick="openTab('prompts')">🤖 AI Prompts</button></li>
+      <li><button class="menu-item" data-tab="mantras" onclick="openTab('mantras')">🕉️ Sanskrit Mantras</button></li>
+      <li><button class="menu-item" data-tab="blogs" onclick="openTab('blogs')">📝 Blogs</button></li>
+      <li><button class="menu-item" data-tab="audio" onclick="openTab('audio')">🎵 Audio / MP3</button></li>
+      <li><button class="menu-item" data-tab="feedback" onclick="openTab('feedback')">⭐ Rating &amp; Feedback</button></li>
+      <li><button class="menu-item" data-tab="about" onclick="openTab('about')">ℹ️ About Us</button></li>
+    </ul>
+    <div class="menu-footer">© 2027 The Creative Studio • by Mr. AK</div>
+  </nav>
+
+  <!-- Welcome Banner -->
+  <div id="welcomeBanner" class="welcome-banner">
+    <div class="welcome-banner-content">
+      <div id="bannerGreeting" class="welcome-greeting">Good Morning • Radhe Radhe • Jai Shree Krishna</div>
+      <div id="bannerTitle" class="welcome-title">Welcome to The Creative Studio</div>
+      <div id="bannerSub" class="welcome-sub">HD Photos, AI Prompts, Sanskrit Mantras, Blogs &amp; More — All in One Place</div>
+      <div class="visitor-badge">👁️ Visitors: <span id="bannerVisitorCount">1</span></div>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="adminPanel" class="admin-panel">
+    <div class="admin-card">
+      <h2>🛠️ Admin Control Panel</h2>
+      <div class="admin-nav">
+        <button class="admin-tab-btn active" onclick="openAdminPane('editor', this)">➕ Add Content</button>
+        <button class="admin-tab-btn" onclick="openAdminPane('manage', this)">📋 Manage Posts</button>
+        <button class="admin-tab-btn" onclick="openAdminPane('settings', this)">🔐 Password &amp; Export</button>
+      </div>
+
+      <div id="apane-editor" class="admin-pane active">
+        <input type="hidden" id="editIndex" value="-1">
+        <div class="form-grid">
+          <select id="itemType" class="form-control">
+            <option value="photos">HD Photo</option>
+            <option value="prompts">AI Prompt</option>
+            <option value="mantras">Sanskrit Mantra</option>
+            <option value="blogs">Blog</option>
+            <option value="audio">Audio / MP3</option>
+          </select>
+          <input type="text" id="itemTitle" class="form-control" placeholder="Title">
+          <input type="text" id="itemCategory" class="form-control" placeholder="Category (e.g. Devotional)">
+        </div>
+        <input type="text" id="itemSrc" class="form-control" style="margin-bottom:10px;" placeholder="Image/Audio URL (or PHOTOS/filename.jpg)">
+        <textarea id="itemBody" class="form-control" rows="3" placeholder="Prompt / Mantra / Blog text..."></textarea>
+        <div class="admin-actions">
+          <button class="btn btn-dl" style="flex:none; padding:10px 18px;" onclick="saveItem()">💾 Save Item</button>
+          <button class="btn btn-view" style="flex:none; padding:10px 14px;" onclick="resetForm()">Clear</button>
+        </div>
+      </div>
+
+      <div id="apane-manage" class="admin-pane">
+        <div id="managePostsList" class="manage-list"></div>
+      </div>
+
+      <div id="apane-settings" class="admin-pane">
+        <div class="form-grid">
+          <input type="password" id="newAdminPass" class="form-control" placeholder="New Admin Password">
+          <button class="btn btn-edit" style="flex:none; padding:9px 16px;" onclick="changeAdminPassword()">🔑 Update Password</button>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-copy" style="flex:none; padding:9px 16px;" onclick="copyExportCode()">📋 Copy Updated DATA Code</button>
+          <button class="btn btn-del" style="flex:none; padding:9px 16px;" onclick="logoutAdmin()">🚪 Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Search -->
+  <div class="top-bar">
+    <div class="nav-strip">
+      <div class="nav-arrows">
+        <button id="prevTabBtn" class="nav-btn" onclick="stepTab(-1)">⬅ Back / Prev</button>
+        <button id="nextTabBtn" class="nav-btn" onclick="stepTab(1)">Next ➡</button>
+      </div>
+      <div id="sectionTitle" class="current-title">🖼️ HD Photos</div>
+    </div>
+    <input type="text" id="searchInput" class="search-input" placeholder="Search photos, prompts, mantras, or blogs..." oninput="renderAll()">
+  </div>
+
+  
