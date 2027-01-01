@@ -1208,7 +1208,10 @@
       renderFeedbacks();
       autoLoadBanner();
       autoLoadGitHubPhotos();
-      autoLoadPrompts();
+      autoLoadPrompts();  
+      autoLoadMantras();
+     autoLoadBlogs();
+
 });
 
 async function autoLoadPrompts() {
@@ -1230,7 +1233,57 @@ async function autoLoadPrompts() {
     });
     renderAll();
   } catch (e) {
-    console.warn("Prompts load error:", e);
+        console.warn("Prompts load error:", e);
+  }
+}
+
+async function autoLoadMantras() {
+
+  try {
+    const res = await fetch("mantras.json?v=" + Date.now());
+    if (!res.ok) return;
+    const list = await res.json();
+    if (!Array.isArray(list)) return;
+
+    items = items.filter(it => !(it.type === "mantras" && String(it.id).startsWith("ghm_")));
+    list.forEach((m, i) => {
+      items.push({
+        id: "ghm_" + i,
+        type: "mantras",
+        title: m.title || "Sanskrit Mantra",
+        category: m.category || "Mantra",
+        body: m.body || ""
+      });
+    });
+    renderAll();
+  } catch (e) {
+    console.warn("Mantras load error:", e);
+  }
+}
+
+async function autoLoadBlogs() {
+  try {
+    const res = await fetch("blogs.json?v=" + Date.now());
+    if (!res.ok) return;
+    const list = await res.json();
+    if (!Array.isArray(list)) return;
+
+    items = items.filter(it => !(it.type === "blogs" && String(it.id).startsWith("ghb_")));
+    list.forEach((b, i) => {
+      items.push({
+        id: "ghb_" + i,
+        type: "blogs",
+        title: b.title || "Blog",
+        category: b.category || "Blog",
+        body: b.body || ""
+      });
+    });
+    renderAll();
+  } catch (e) {
+    console.warn("Blogs load error:", e);
+  }
+}
+
   }
 }
 
