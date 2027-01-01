@@ -1281,7 +1281,12 @@ async function autoLoadBlogs() {
     });
     renderAll();
   } catch (e) {
-    console.warn("Blogs load error:", e);async function autoLoadSiteConfig() {
+       console.warn("Blogs load error:", e);
+  }
+}
+
+async function autoLoadSiteConfig() {
+ 
   try {
     const res = await fetch("site.json?v=" + Date.now());
     if (!res.ok) return;
