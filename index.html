@@ -1208,7 +1208,32 @@
       renderFeedbacks();
       autoLoadBanner();
       autoLoadGitHubPhotos();
+      autoLoadPrompts();
+});
+
+async function autoLoadPrompts() {
+  try {
+    const res = await fetch("prompts.json?v=" + Date.now());
+    if (!res.ok) return;
+    const list = await res.json();
+    if (!Array.isArray(list)) return;
+
+    items = items.filter(it => !(it.type === "prompts" && String(it.id).startsWith("ghp_")));
+    list.forEach((p, i) => {
+      items.push({
+        id: "ghp_" + i,
+        type: "prompts",
+        title: p.title || "AI Prompt",
+        category: p.category || "AI Art",
+        body: p.body || ""
+      });
     });
+    renderAll();
+  } catch (e) {
+    console.warn("Prompts load error:", e);
+  }
+}
+
   </script>
 </body>
 </html>
