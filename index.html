@@ -1211,6 +1211,7 @@
       autoLoadPrompts();  
       autoLoadMantras();
      autoLoadBlogs();
+  autoLoadSiteConfig();
 
 });
 
@@ -1280,7 +1281,56 @@ async function autoLoadBlogs() {
     });
     renderAll();
   } catch (e) {
-    console.warn("Blogs load error:", e);
+    console.warn("Blogs load error:", e);async function autoLoadSiteConfig() {
+  try {
+    const res = await fetch("site.json?v=" + Date.now());
+    if (!res.ok) return;
+    const cfg = await res.json();
+
+    // 1. Running Text Banner (Ticker / Marquee)
+    if (cfg.tickerText) {
+      let bar = document.getElementById("tcs-running-banner");
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.id = "tcs-running-banner";
+        bar.style.cssText = "background:linear-gradient(90deg,#ff9800,#ff5722);color:#fff;padding:7px 0;font-weight:600;font-size:14px;overflow:hidden;white-space:nowrap;width:100%;";
+        const marquee = document.createElement("marquee");
+        marquee.id = "tcs-marquee-text";
+        marquee.setAttribute("scrollamount", "6");
+        bar.appendChild(marquee);
+        document.body.insertBefore(bar, document.body.firstChild);
+      }
+      document.getElementById("tcs-marquee-text").textContent = cfg.tickerText;
+    }
+
+    // 2. Logo update (header me jahan brand/title hai)
+    if (cfg.logoUrl) {
+      let logoImg = document.getElementById("tcs-site-logo");
+      if (!logoImg) {
+        const brandEl = document.querySelector(".brand, .logo, header h1, header div");
+        if (brandEl) {
+          logoImg = document.createElement("img");
+          logoImg.id = "tcs-site-logo";
+          logoImg.style.cssText = "height:36px;width:36px;border-radius:50%;object-fit:cover;margin-right:8px;vertical-align:middle;";
+          brandEl.prepend(logoImg);
+        }
+      }
+      if (logoImg) logoImg.src = cfg.logoUrl + "?v=" + Date.now();
+    }
+
+    // 3. About Me update
+    if (cfg.aboutBody) {
+      const aboutEl = document.getElementById("aboutBody") || document.querySelector("[data-about], .about-text");
+      if (aboutEl) {
+        aboutEl.textContent = cfg.aboutBody;
+      } else {
+        // Agar alag se id nahi hai to About item/section me save karein
+        window.tcsAboutConfig = cfg;
+      }
+    }
+  } catch (e) {
+    console.warn("Site config load error:", e);
+  
   }
 }
 
