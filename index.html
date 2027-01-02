@@ -9,15 +9,15 @@
 :root{--bg:#090909;--panel:#121212;--gold:#d6b56d;--gold2:#f2d99b;--muted:#a7a29a;--line:rgba(214,181,109,.22);--white:#f7f4ed}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1180px,93%);margin:auto}
 
-/* Top Frozen Stack: Running Banner + Header + Search Bar all frozen together */
-.top-sticky-stack{position:sticky;top:0;z-index:40;background:#090909}
+/* Fixed Top Stack: Running Banner + Header + Search Bar */
+.top-sticky-stack{position:fixed;top:0;left:0;right:0;width:100%;z-index:999;background:#090909;box-shadow:0 4px 18px rgba(0,0,0,.65)}
 #tcs-running-banner{display:none;background:linear-gradient(90deg,#d6b56d,#f2d99b);color:#090909;padding:6px 0;font-weight:700;font-size:13px;overflow:hidden;white-space:nowrap;width:100%;position:relative}
 .ticker-track{display:inline-block;padding-left:100%;animation:tcsScroll 22s linear infinite;will-change:transform}
 #tcs-running-banner:hover .ticker-track{animation-play-state:paused}
 @keyframes tcsScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 
 /* Header */
-header{background:rgba(9,9,9,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header{background:rgba(9,9,9,.98);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .nav-left{display:flex;align-items:center;gap:12px}
 .menu-btn{background:none;border:1px solid var(--line);color:var(--gold2);font-size:20px;padding:4px 10px;border-radius:4px;cursor:pointer;line-height:1}
@@ -32,15 +32,18 @@ header{background:rgba(9,9,9,.96);backdrop-filter:blur(14px);border-bottom:1px s
 .btn.primary{background:var(--gold);color:#111;font-weight:700}
 
 /* Frozen Search Bar */
-.sticky-search-wrap{background:rgba(12,12,12,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:9px 0}
+.sticky-search-wrap{background:rgba(12,12,12,.98);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:9px 0}
 .searchbar{display:flex;align-items:center;max-width:520px;width:100%;margin:auto;border:1px solid var(--line);border-radius:24px;padding:6px 16px;background:#141414}
 .searchbar input{background:none;border:0;outline:0;color:white;width:100%;font-size:13px}
 .searchbar span{color:var(--gold);font-size:15px}
 
+/* Space for fixed top stack */
+main{padding-top:155px}
+
 /* Sidebar */
-.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;display:none}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1010;display:none}
 .sidebar-overlay.open{display:block}
-.sidebar{position:fixed;top:0;left:-270px;width:260px;height:100%;background:#101010;border-right:1px solid var(--line);z-index:60;transition:.25s ease;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
+.sidebar{position:fixed;top:0;left:-270px;width:260px;height:100%;background:#101010;border-right:1px solid var(--line);z-index:1020;transition:.25s ease;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
 .sidebar.open{left:0}
 .sidebar-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .sidebar-head b{font-family:Georgia,serif;color:var(--gold2);font-size:15px}
@@ -50,7 +53,7 @@ header{background:rgba(9,9,9,.96);backdrop-filter:blur(14px);border-bottom:1px s
 .sidebar-foot{margin-top:auto;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px;padding:38px 0 46px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px;padding:32px 0 46px}
 .eyebrow{color:var(--gold);font-size:10px;letter-spacing:3.5px;text-transform:uppercase}
 .hero h1{font:clamp(40px,5.5vw,68px)/.98 Georgia,serif;font-weight:400;margin:14px 0}
 .hero h1 em{color:var(--gold);font-style:normal}
@@ -103,6 +106,7 @@ header{background:rgba(9,9,9,.96);backdrop-filter:blur(14px);border-bottom:1px s
 /* About & Feedback */
 .newsletter{padding:36px 20px;background:#15120c;border:1px solid var(--line);text-align:center}
 .newsletter p{color:var(--muted);font-size:13px;max-width:650px;margin:0 auto;white-space:pre-line}
+.follow-btn-wrap{margin-top:22px}
 .fb-box{background:#121212;border:1px solid var(--line);padding:22px;margin-top:16px}
 .fb-form{display:grid;grid-template-columns:1fr 160px;gap:12px;margin-bottom:18px}
 .fb-form input,.fb-form select,.fb-form textarea{background:#090909;color:var(--white);border:1px solid #3c3424;padding:10px 12px;border-radius:3px;outline:none;font-size:13px}
@@ -120,7 +124,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
 /* Popup Viewer Modal */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:70;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:1100;display:none;align-items:center;justify-content:center;padding:16px}
 .modal-bg.open{display:flex}
 .modal-box{background:#121212;border:1px solid var(--gold);width:min(680px,100%);max-height:92vh;overflow:auto;padding:18px;position:relative;border-radius:4px}
 .modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
@@ -129,10 +133,10 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 .modal-text{font-size:14px;color:#e6e0d4;white-space:pre-line;line-height:1.65;margin:10px 0 16px}
 .modal-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
 .modal-count{font-size:12px;color:var(--muted)}
-.toast{position:fixed;bottom:18px;right:18px;background:var(--gold);color:#111;padding:10px 16px;display:none;z-index:80;font-size:12px;font-weight:700;border-radius:3px}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--gold);color:#111;padding:10px 16px;display:none;z-index:1200;font-size:12px;font-weight:700;border-radius:3px}
 
 @media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 0}.hero-art{height:240px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.thumb{height:175px}.prompt-grid,.blog-grid,.mantra,.fb-list{grid-template-columns:1fr}.fb-form{grid-template-columns:1fr}.mantra-visual{position:static}.nav-cta{display:none}}
+@media(max-width:760px){main{padding-top:148px}.hero{grid-template-columns:1fr;padding:24px 0}.hero-art{height:240px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.thumb{height:175px}.prompt-grid,.blog-grid,.mantra,.fb-list{grid-template-columns:1fr}.fb-form{grid-template-columns:1fr}.mantra-visual{position:static}.nav-cta{display:none}}
 </style>
 </head>
 <body>
@@ -248,6 +252,11 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <div class="eyebrow">About Us</div>
       <h2 id="aboutTitle">The Creative Studio</h2>
       <p id="aboutBody">Namaste! The Creative Studio (@tcs_studio_) ke official portal par aapka swagat hai.</p>
+      <div class="follow-btn-wrap">
+        <a class="btn primary" href="https://www.instagram.com/tcs_studio_/" target="_blank" rel="noopener">
+          Follow Us on Instagram (@tcs_studio_) ↗
+        </a>
+      </div>
     </div>
   </section>
 
