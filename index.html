@@ -730,7 +730,7 @@ async function loadPhotos() {
       card.innerHTML = `
         <div class="thumb" onclick="openViewer('photos', ${idx})">
           <img src="${p.url}" alt="${p.title}" loading="lazy">
-          <span class="tag">${WATERMARK_TAG}</span>
+        
           <span class="dl-badge" id="${safeId}">⬇ ${dl}</span>
         </div>
         <div class="card-body">
