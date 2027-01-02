@@ -9,15 +9,16 @@
 :root{--bg:#090909;--panel:#121212;--gold:#d6b56d;--gold2:#f2d99b;--muted:#a7a29a;--line:rgba(214,181,109,.22);--white:#f7f4ed}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1180px,93%);margin:auto}
 
-/* Smooth CSS Running Banner */
-#tcs-running-banner{display:none;background:linear-gradient(90deg,#d6b56d,#f2d99b);color:#090909;padding:7px 0;font-weight:700;font-size:13px;overflow:hidden;white-space:nowrap;width:100%;position:relative}
+/* Top Frozen Stack: Running Banner + Header + Search Bar all frozen together */
+.top-sticky-stack{position:sticky;top:0;z-index:40;background:#090909}
+#tcs-running-banner{display:none;background:linear-gradient(90deg,#d6b56d,#f2d99b);color:#090909;padding:6px 0;font-weight:700;font-size:13px;overflow:hidden;white-space:nowrap;width:100%;position:relative}
 .ticker-track{display:inline-block;padding-left:100%;animation:tcsScroll 22s linear infinite;will-change:transform}
 #tcs-running-banner:hover .ticker-track{animation-play-state:paused}
 @keyframes tcsScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 
 /* Header */
-header{position:sticky;top:0;z-index:35;background:rgba(9,9,9,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{background:rgba(9,9,9,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .nav-left{display:flex;align-items:center;gap:12px}
 .menu-btn{background:none;border:1px solid var(--line);color:var(--gold2);font-size:20px;padding:4px 10px;border-radius:4px;cursor:pointer;line-height:1}
 .menu-btn:hover{border-color:var(--gold);background:rgba(214,181,109,.12)}
@@ -30,16 +31,16 @@ header{position:sticky;top:0;z-index:35;background:rgba(9,9,9,.96);backdrop-filt
 .nav-cta:hover,.btn:hover{background:var(--gold);color:#111}
 .btn.primary{background:var(--gold);color:#111;font-weight:700}
 
-/* Frozen / Sticky Search Bar */
-.sticky-search-wrap{position:sticky;top:70px;z-index:30;background:rgba(12,12,12,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0}
-.searchbar{display:flex;align-items:center;max-width:520px;width:100%;margin:auto;border:1px solid var(--line);border-radius:24px;padding:7px 16px;background:#141414}
+/* Frozen Search Bar */
+.sticky-search-wrap{background:rgba(12,12,12,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:9px 0}
+.searchbar{display:flex;align-items:center;max-width:520px;width:100%;margin:auto;border:1px solid var(--line);border-radius:24px;padding:6px 16px;background:#141414}
 .searchbar input{background:none;border:0;outline:0;color:white;width:100%;font-size:13px}
 .searchbar span{color:var(--gold);font-size:15px}
 
 /* Sidebar */
-.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:40;display:none}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;display:none}
 .sidebar-overlay.open{display:block}
-.sidebar{position:fixed;top:0;left:-270px;width:260px;height:100%;background:#101010;border-right:1px solid var(--line);z-index:50;transition:.25s ease;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
+.sidebar{position:fixed;top:0;left:-270px;width:260px;height:100%;background:#101010;border-right:1px solid var(--line);z-index:60;transition:.25s ease;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
 .sidebar.open{left:0}
 .sidebar-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .sidebar-head b{font-family:Georgia,serif;color:var(--gold2);font-size:15px}
@@ -64,7 +65,7 @@ header{position:sticky;top:0;z-index:35;background:rgba(9,9,9,.96);backdrop-filt
 .art-label small{display:block;color:#d8d2c6;font-size:11px;margin-top:4px}
 
 /* Sections */
-.section{padding:48px 0}
+.section{padding:48px 0;scroll-margin-top:165px}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
 .section h2{font:clamp(26px,3.5vw,38px) Georgia,serif;font-weight:400;margin:6px 0}
 .section-head p{color:var(--muted);font-size:13px;margin:0}
@@ -92,7 +93,7 @@ header{position:sticky;top:0;z-index:35;background:rgba(9,9,9,.96);backdrop-filt
 .prompt p{color:#bdb6aa;font-size:13px;white-space:pre-line;margin:0 0 12px}
 .inline-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .mantra{display:grid;grid-template-columns:.75fr 1.25fr;gap:28px;align-items:start}
-.mantra-visual{min-height:220px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.75)),url('https://images.unsplash.com/photo-1604608672516-3f4c5f9f8d1f?auto=format&fit=crop&w=900&q=80') center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);font:32px Georgia,serif;position:sticky;top:135px}
+.mantra-visual{min-height:220px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.75)),url('https://images.unsplash.com/photo-1604608672516-3f4c5f9f8d1f?auto=format&fit=crop&w=900&q=80') center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);font:32px Georgia,serif;position:sticky;top:175px}
 .mantra-copy{border-left:1px solid var(--gold);padding:8px 0 8px 22px}
 .mantra-copy h3{font:22px Georgia,serif;margin:6px 0;cursor:pointer}
 .mantra-copy p{color:#c3bcae;white-space:pre-line;font-size:13px;margin:0 0 10px}
@@ -136,8 +137,34 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 </head>
 <body>
 
-<div id="tcs-running-banner"><div class="ticker-track" id="tcs-marquee-text"></div></div>
+<!-- Frozen Top Stack: Banner + Header + Search Bar -->
+<div class="top-sticky-stack">
+  <div id="tcs-running-banner"><div class="ticker-track" id="tcs-marquee-text"></div></div>
 
+  <header>
+    <div class="wrap nav">
+      <div class="nav-left">
+        <button class="menu-btn" onclick="toggleSidebar(true)" aria-label="Menu">☰</button>
+        <a class="brand" href="#">
+          <span class="brand-mark" id="siteLogo">✦</span>
+          <span><strong>THE CREATIVE STUDIO</strong><small>CREATE · EXPLORE · INSPIRE</small></span>
+        </a>
+      </div>
+      <a class="nav-cta" href="#wallpapers">EXPLORE NOW ↗</a>
+    </div>
+  </header>
+
+  <div class="sticky-search-wrap">
+    <div class="wrap">
+      <label class="searchbar">
+        <input id="search" type="search" placeholder="Search wallpapers, prompts, mantras...">
+        <span>⌕</span>
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- Sidebar Menu -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-head">
@@ -152,28 +179,6 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   <a href="#feedback" onclick="toggleSidebar(false)">⭐ Feedback</a>
   <div class="sidebar-foot">@tcs_studio_ • Create · Explore · Inspire</div>
 </aside>
-
-<header>
-  <div class="wrap nav">
-    <div class="nav-left">
-      <button class="menu-btn" onclick="toggleSidebar(true)" aria-label="Menu">☰</button>
-      <a class="brand" href="#">
-        <span class="brand-mark" id="siteLogo">✦</span>
-        <span><strong>THE CREATIVE STUDIO</strong><small>CREATE · EXPLORE · INSPIRE</small></span>
-      </a>
-    </div>
-    <a class="nav-cta" href="#wallpapers">EXPLORE NOW ↗</a>
-  </div>
-</header>
-
-<div class="sticky-search-wrap">
-  <div class="wrap">
-    <label class="searchbar">
-      <input id="search" type="search" placeholder="Search wallpapers, prompts, mantras...">
-      <span>⌕</span>
-    </label>
-  </div>
-</div>
 
 <main>
   <section class="wrap hero">
@@ -339,7 +344,6 @@ document.getElementById("search").addEventListener("input", e => {
     if (ok) shownPhotos++;
   });
   document.getElementById("empty").style.display = shownPhotos ? "none" : "block";
-
   document.querySelectorAll("#promptGrid .prompt").forEach(c => {
     c.style.display = c.innerText.toLowerCase().includes(q) ? "" : "none";
   });
@@ -375,12 +379,9 @@ document.getElementById("feedbackForm").addEventListener("submit", e => {
   const rating = document.getElementById("fbRating").value;
   const message = document.getElementById("fbMessage").value.trim();
   if (!name || !message) return;
-
   const list = getFeedbacks();
   list.unshift({
-    name,
-    rating,
-    message,
+    name, rating, message,
     date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
   });
   localStorage.setItem("tcs_feedbacks", JSON.stringify(list));
@@ -522,18 +523,31 @@ document.addEventListener("keydown", e => {
 
 async function loadSiteConfig() {
   try {
-    const res = await fetch("site.json?v=" + Date.now());
-    if (!res.ok) return;
-    const cfg = await res.json();
-    if (cfg.tickerText) {
-      document.getElementById("tcs-marquee-text").textContent = cfg.tickerText + "     •     " + cfg.tickerText;
-      document.getElementById("tcs-running-banner").style.display = "block";
+    const res = await fetch("site.json?v=" + Date.now(), { cache: "no-store" });
+    if (res.ok) {
+      const cfg = await res.json();
+      if (cfg.tickerText) {
+        document.getElementById("tcs-marquee-text").textContent = cfg.tickerText + "     •     " + cfg.tickerText;
+        document.getElementById("tcs-running-banner").style.display = "block";
+      }
+      if (cfg.logoUrl) {
+        document.getElementById("siteLogo").innerHTML = `<img src="${cfg.logoUrl}?v=${Date.now()}" alt="Logo">`;
+      }
+      if (cfg.aboutTitle) document.getElementById("aboutTitle").textContent = cfg.aboutTitle;
+      if (cfg.aboutBody) document.getElementById("aboutBody").textContent = cfg.aboutBody;
     }
-    if (cfg.logoUrl) {
-      document.getElementById("siteLogo").innerHTML = `<img src="${cfg.logoUrl}?v=${Date.now()}" alt="Logo">`;
+  } catch (e) {}
+
+  try {
+    const bRes = await fetch("banner.json?v=" + Date.now(), { cache: "no-store" });
+    if (bRes.ok) {
+      const b = await bRes.json();
+      const bText = b.tickerText || b.text || b.message || (Array.isArray(b) ? b.join("  •  ") : "");
+      if (bText) {
+        document.getElementById("tcs-marquee-text").textContent = bText + "     •     " + bText;
+        document.getElementById("tcs-running-banner").style.display = "block";
+      }
     }
-    if (cfg.aboutTitle) document.getElementById("aboutTitle").textContent = cfg.aboutTitle;
-    if (cfg.aboutBody) document.getElementById("aboutBody").textContent = cfg.aboutBody;
   } catch (e) {}
 }
 
@@ -556,7 +570,6 @@ async function loadPhotos() {
       url: img.download_url,
       title: img.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ")
     }));
-
     setDailyHeroPhoto(photosData);
 
     photosData.forEach((p, idx) => {
@@ -587,7 +600,7 @@ async function loadPhotos() {
 async function loadPrompts() {
   const grid = document.getElementById("promptGrid");
   try {
-    const res = await fetch("prompts.json?v=" + Date.now());
+    const res = await fetch("prompts.json?v=" + Date.now(), { cache: "no-store" });
     if (!res.ok) return;
     const list = await res.json();
     if (!Array.isArray(list) || !list.length) return;
@@ -608,7 +621,7 @@ async function loadPrompts() {
 async function loadMantras() {
   const box = document.getElementById("mantraList");
   try {
-    const res = await fetch("mantras.json?v=" + Date.now());
+    const res = await fetch("mantras.json?v=" + Date.now(), { cache: "no-store" });
     if (!res.ok) return;
     const list = await res.json();
     if (!Array.isArray(list) || !list.length) return;
@@ -634,7 +647,7 @@ async function loadMantras() {
 async function loadBlogs() {
   const grid = document.getElementById("blogGrid");
   try {
-    const res = await fetch("blogs.json?v=" + Date.now());
+    const res = await fetch("blogs.json?v=" + Date.now(), { cache: "no-store" });
     if (!res.ok) return;
     const list = await res.json();
     if (!Array.isArray(list) || !list.length) return;
