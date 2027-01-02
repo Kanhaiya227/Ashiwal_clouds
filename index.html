@@ -6,22 +6,60 @@
 <meta name="theme-color" content="#090909">
 <title>The Creative Studio | Create. Explore. Inspire.</title>
 <style>
-:root{--bg:#090909;--panel:#121212;--gold:#d6b56d;--gold2:#f2d99b;--muted:#a7a29a;--line:rgba(214,181,109,.22);--white:#f7f4ed}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1180px,93%);margin:auto}
+:root{
+  --bg:#090909;
+  --panel:#121212;
+  --panel-alt:#0d0d0d;
+  --gold:#d6b56d;
+  --gold2:#f2d99b;
+  --muted:#a7a29a;
+  --line:rgba(214,181,109,.24);
+  --white:#f7f4ed;
+  --text-soft:#d6d0c4;
+  --header-bg:rgba(9,9,9,.98);
+  --search-bg:#141414;
+  --input-bg:#090909;
+  --input-border:#3c3424;
+  --shadow:0 8px 24px rgba(0,0,0,.78);
+}
+body.light-theme{
+  --bg:#f8f6f2;
+  --panel:#ffffff;
+  --panel-alt:#f0ece4;
+  --gold:#a97e29;
+  --gold2:#8a6214;
+  --muted:#5e584e;
+  --line:rgba(169,126,41,.28);
+  --white:#181614;
+  --text-soft:#35302a;
+  --header-bg:rgba(248,246,242,.97);
+  --search-bg:#ffffff;
+  --input-bg:#ffffff;
+  --input-border:#d4cbb8;
+  --shadow:0 8px 24px rgba(0,0,0,.1);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.55;transition:background .25s ease,color .25s ease}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(1180px,93%);margin:auto}
 
 /* Fixed Top Stack: Running Banner + Header + Search Bar + Hero Section */
-.top-sticky-stack{position:fixed;top:0;left:0;right:0;width:100%;z-index:999;background:#090909;border-bottom:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.78)}
+.top-sticky-stack{position:fixed;top:0;left:0;right:0;width:100%;z-index:999;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
 #tcs-running-banner{display:none;background:linear-gradient(90deg,#d6b56d,#f2d99b);color:#090909;padding:6px 0;font-weight:700;font-size:13px;overflow:hidden;white-space:nowrap;width:100%;position:relative}
 .ticker-track{display:inline-block;padding-left:100%;animation:tcsScroll 22s linear infinite;will-change:transform}
 #tcs-running-banner:hover .ticker-track{animation-play-state:paused}
 @keyframes tcsScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 
 /* Header */
-header{background:rgba(9,9,9,.98);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.nav-left{display:flex;align-items:center;gap:12px}
-.menu-btn{background:none;border:1px solid var(--line);color:var(--gold2);font-size:20px;padding:4px 10px;border-radius:4px;cursor:pointer;line-height:1}
-.menu-btn:hover{border-color:var(--gold);background:rgba(214,181,109,.12)}
+header{background:var(--header-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav-left,.nav-right{display:flex;align-items:center;gap:10px}
+.menu-btn,.theme-btn{background:none;border:1px solid var(--line);color:var(--gold2);font-size:15px;padding:5px 10px;border-radius:4px;cursor:pointer;line-height:1.2;display:inline-flex;align-items:center;gap:5px}
+.menu-btn{font-size:20px;padding:4px 10px}
+.menu-btn:hover,.theme-btn:hover{border-color:var(--gold);background:rgba(214,181,109,.12)}
 .brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;letter-spacing:1.2px}
 .brand-mark{width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:18px;overflow:hidden;flex-shrink:0}
 .brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
@@ -32,39 +70,38 @@ header{background:rgba(9,9,9,.98);backdrop-filter:blur(14px);border-bottom:1px s
 .btn.primary{background:var(--gold);color:#111;font-weight:700}
 
 /* Frozen Search Bar */
-.sticky-search-wrap{background:rgba(12,12,12,.98);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:8px 0}
-.searchbar{display:flex;align-items:center;max-width:520px;width:100%;margin:auto;border:1px solid var(--line);border-radius:24px;padding:5px 15px;background:#141414}
-.searchbar input{background:none;border:0;outline:0;color:white;width:100%;font-size:13px}
+.sticky-search-wrap{background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:8px 0}
+.searchbar{display:flex;align-items:center;max-width:520px;width:100%;margin:auto;border:1px solid var(--line);border-radius:24px;padding:5px 15px;background:var(--search-bg)}
+.searchbar input{background:none;border:0;outline:0;color:var(--white);width:100%;font-size:13px}
 .searchbar span{color:var(--gold);font-size:15px}
 
 /* Compact Frozen Hero */
 .hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px;padding:16px 0 18px}
-.eyebrow{color:var(--gold);font-size:9px;letter-spacing:3.2px;text-transform:uppercase}
+.eyebrow{color:var(--gold);font-size:9px;letter-spacing:3.2px;text-transform:uppercase;font-weight:600}
 .hero h1{font:clamp(30px,4vw,48px)/.98 Georgia,serif;font-weight:400;margin:8px 0}
 .hero h1 em{color:var(--gold);font-style:normal}
-.hero p{max-width:480px;color:#b9b3a8;font-size:12.5px;margin:6px 0}
+.hero p{max-width:480px;color:var(--muted);font-size:12.5px;margin:6px 0}
 .hero-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.hero-art{position:relative;height:195px;border:1px solid var(--line);padding:7px;overflow:hidden}
+.hero-art{position:relative;height:195px;border:1px solid var(--line);padding:7px;overflow:hidden;background:var(--panel)}
 .hero-art img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:brightness(.76);transition:opacity .4s}
 .hero-art:after{content:"";position:absolute;inset:7px;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.8));pointer-events:none}
-.art-label{position:absolute;z-index:2;bottom:16px;left:18px;right:18px}
-.art-label span{display:block;color:var(--gold2);font-size:8px;letter-spacing:2.2px}
+.art-label{position:absolute;z-index:2;bottom:16px;left:18px;right:18px;color:#fff}
+.art-label span{display:block;color:#f2d99b;font-size:8px;letter-spacing:2.2px}
 .art-label b{font:19px Georgia,serif}
-.art-label small{display:block;color:#d8d2c6;font-size:10px;margin-top:2px}
+.art-label small{display:block;color:#e4dfd5;font-size:10px;margin-top:2px}
 
-/* Space below fixed top stack (auto-adjusted by JS) */
 main{padding-top:385px}
 
 /* Sidebar */
 .sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1010;display:none}
 .sidebar-overlay.open{display:block}
-.sidebar{position:fixed;top:0;left:-270px;width:260px;height:100%;background:#101010;border-right:1px solid var(--line);z-index:1020;transition:.25s ease;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
+.sidebar{position:fixed;top:0;left:-270px;width:260px;height:100%;background:var(--panel);border-right:1px solid var(--line);z-index:1020;transition:.25s ease;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
 .sidebar.open{left:0}
 .sidebar-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .sidebar-head b{font-family:Georgia,serif;color:var(--gold2);font-size:15px}
 .close-btn{background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
-.sidebar a{padding:11px 12px;border-radius:4px;font-size:14px;color:#e4dfd5;border:1px solid transparent}
-.sidebar a:hover{border-color:var(--line);background:rgba(214,181,109,.1);color:var(--gold2)}
+.sidebar a{padding:11px 12px;border-radius:4px;font-size:14px;color:var(--text-soft);border:1px solid transparent}
+.sidebar a:hover{border-color:var(--line);background:rgba(214,181,109,.12);color:var(--gold2)}
 .sidebar-foot{margin-top:auto;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 
 /* Sections */
@@ -73,14 +110,14 @@ main{padding-top:385px}
 .section h2{font:clamp(26px,3.5vw,38px) Georgia,serif;font-weight:400;margin:6px 0}
 .section-head p{color:var(--muted);font-size:13px;margin:0}
 
-/* Small Photo Cards with Face Visible & Download Count */
+/* Small Photo Cards */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{background:var(--panel);border:1px solid #24211c;overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+.card{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.2s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-3px);border-color:var(--gold)}
 .thumb{height:210px;position:relative;background:#1a1a1a;overflow:hidden;cursor:pointer}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.tag{position:absolute;top:8px;left:8px;background:rgba(8,8,8,.82);border:1px solid var(--line);color:var(--gold2);font-size:8px;letter-spacing:1px;padding:3px 6px}
-.dl-badge{position:absolute;bottom:8px;right:8px;background:rgba(8,8,8,.82);border:1px solid var(--line);color:#f7f4ed;font-size:10px;padding:3px 7px;border-radius:12px}
+.tag{position:absolute;top:8px;left:8px;background:rgba(8,8,8,.82);border:1px solid rgba(214,181,109,.35);color:#f2d99b;font-size:8px;letter-spacing:1px;padding:3px 6px}
+.dl-badge{position:absolute;bottom:8px;right:8px;background:rgba(8,8,8,.82);border:1px solid rgba(214,181,109,.35);color:#f7f4ed;font-size:10px;padding:3px 7px;border-radius:12px}
 .card-body{padding:11px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-body h3{font:14px Georgia,serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
@@ -88,36 +125,37 @@ main{padding-top:385px}
 .empty{display:none;color:var(--muted);padding:26px;text-align:center;border:1px dashed var(--line);grid-column:1/-1;font-size:13px}
 
 /* Prompts, Mantras, Blogs */
-.prompts{background:linear-gradient(120deg,#17140e,#0e0e0e);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prompts{background:var(--panel-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .prompt-grid,.blog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.prompt{padding:18px;background:#111;border:1px solid var(--line);display:flex;flex-direction:column}
-.prompt small{color:var(--gold);letter-spacing:1.8px;font-size:9px}
+.prompt{padding:18px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
+.prompt small{color:var(--gold);letter-spacing:1.8px;font-size:9px;font-weight:600}
 .prompt h3{font:19px Georgia,serif;margin:6px 0;cursor:pointer}
-.prompt p{color:#bdb6aa;font-size:13px;white-space:pre-line;margin:0 0 12px}
+.prompt p{color:var(--text-soft);font-size:13px;white-space:pre-line;margin:0 0 12px}
 .inline-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .mantra{display:grid;grid-template-columns:.75fr 1.25fr;gap:28px;align-items:start}
-.mantra-visual{min-height:220px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.75)),url('https://images.unsplash.com/photo-1604608672516-3f4c5f9f8d1f?auto=format&fit=crop&w=900&q=80') center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);font:32px Georgia,serif}
+.mantra-visual{min-height:220px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.75)),url('https://images.unsplash.com/photo-1604608672516-3f4c5f9f8d1f?auto=format&fit=crop&w=900&q=80') center/cover;border:1px solid var(--line);display:grid;place-items:center;color:#f2d99b;font:32px Georgia,serif}
 .mantra-copy{border-left:1px solid var(--gold);padding:8px 0 8px 22px}
 .mantra-copy h3{font:22px Georgia,serif;margin:6px 0;cursor:pointer}
-.mantra-copy p{color:#c3bcae;white-space:pre-line;font-size:13px;margin:0 0 10px}
-.mantra-item{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(214,181,109,.18)}
+.mantra-copy p{color:var(--text-soft);white-space:pre-line;font-size:13px;margin:0 0 10px}
+.mantra-item{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .mantra-item:last-child{border-bottom:none}
 
 /* About & Feedback */
-.newsletter{padding:36px 20px;background:#15120c;border:1px solid var(--line);text-align:center}
-.newsletter p{color:var(--muted);font-size:13px;max-width:650px;margin:0 auto;white-space:pre-line}
+.newsletter{padding:36px 20px;background:var(--panel-alt);border:1px solid var(--line);text-align:center}
+.newsletter p{color:var(--text-soft);font-size:13px;max-width:650px;margin:0 auto;white-space:pre-line}
 .follow-btn-wrap{margin-top:22px}
-.fb-box{background:#121212;border:1px solid var(--line);padding:22px;margin-top:16px}
+.fb-box{background:var(--panel);border:1px solid var(--line);padding:22px;margin-top:16px}
+.fb-status{font-size:11px;color:var(--muted);margin-bottom:12px}
 .fb-form{display:grid;grid-template-columns:1fr 160px;gap:12px;margin-bottom:18px}
-.fb-form input,.fb-form select,.fb-form textarea{background:#090909;color:var(--white);border:1px solid #3c3424;padding:10px 12px;border-radius:3px;outline:none;font-size:13px}
+.fb-form input,.fb-form select,.fb-form textarea{background:var(--input-bg);color:var(--white);border:1px solid var(--input-border);padding:10px 12px;border-radius:3px;outline:none;font-size:13px}
 .fb-form input:focus,.fb-form select:focus,.fb-form textarea:focus{border-color:var(--gold)}
 .fb-form textarea{grid-column:1/-1;min-height:80px;resize:vertical}
 .fb-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.fb-card{background:#0d0d0d;border:1px solid rgba(214,181,109,.18);padding:14px;border-radius:3px}
+.fb-card{background:var(--panel-alt);border:1px solid var(--line);padding:14px;border-radius:3px}
 .fb-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .fb-card-top b{color:var(--gold2);font-size:14px}
-.fb-card-top span{color:#f5c542;font-size:12px}
-.fb-card p{margin:0 0 6px;font-size:13px;color:#d6d0c4;white-space:pre-line}
+.fb-card-top span{color:#e0a82e;font-size:12px}
+.fb-card p{margin:0 0 6px;font-size:13px;color:var(--text-soft);white-space:pre-line}
 .fb-card small{color:var(--muted);font-size:10px}
 
 footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
@@ -126,11 +164,11 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 /* Popup Viewer Modal */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:1100;display:none;align-items:center;justify-content:center;padding:16px}
 .modal-bg.open{display:flex}
-.modal-box{background:#121212;border:1px solid var(--gold);width:min(680px,100%);max-height:92vh;overflow:auto;padding:18px;position:relative;border-radius:4px}
+.modal-box{background:var(--panel);border:1px solid var(--gold);width:min(680px,100%);max-height:92vh;overflow:auto;padding:18px;position:relative;border-radius:4px}
 .modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
 .modal-top b{font-family:Georgia,serif;color:var(--gold2);font-size:16px}
 .modal-img{width:100%;max-height:58vh;object-fit:contain;background:#090909;border:1px solid var(--line);margin-bottom:12px}
-.modal-text{font-size:14px;color:#e6e0d4;white-space:pre-line;line-height:1.65;margin:10px 0 16px}
+.modal-text{font-size:14px;color:var(--text-soft);white-space:pre-line;line-height:1.65;margin:10px 0 16px}
 .modal-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
 .modal-count{font-size:12px;color:var(--muted)}
 .toast{position:fixed;bottom:18px;right:18px;background:var(--gold);color:#111;padding:10px 16px;display:none;z-index:1200;font-size:12px;font-weight:700;border-radius:3px}
@@ -154,7 +192,10 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
           <span><strong>THE CREATIVE STUDIO</strong><small>CREATE · EXPLORE · INSPIRE</small></span>
         </a>
       </div>
-      <a class="nav-cta" href="#wallpapers">EXPLORE NOW ↗</a>
+      <div class="nav-right">
+        <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Theme">☀️ Light</button>
+        <a class="nav-cta" href="#wallpapers">EXPLORE NOW ↗</a>
+      </div>
     </div>
   </header>
 
@@ -199,7 +240,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   <a href="#prompts" onclick="toggleSidebar(false)">🤖 AI Prompts</a>
   <a href="#mantras" onclick="toggleSidebar(false)">🕉️ Sanskrit Mantras</a>
   <a href="#blogs" onclick="toggleSidebar(false)">📝 Blogs</a>
-  <a href="#about" onclick="toggleSidebar(false)">ℹ️ About Me</a>
+  <a href="#about" onclick="toggleSidebar(false)">ℹ️ About Us</a>
   <a href="#feedback" onclick="toggleSidebar(false)">⭐ Feedback</a>
   <div class="sidebar-foot">@tcs_studio_ • Create · Explore · Inspire</div>
 </aside>
@@ -207,10 +248,14 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <main id="mainContent">
   <section class="section wrap" id="wallpapers">
     <div class="section-head">
-      <div><div class="eyebrow">The collection</div><h2>Featured Wallpapers</h2><p>Photo par click karke Next/Back dekhein • Clean HD download with _tcs_studio_ filename & count.</p></div>
+      <div>
+        <div class="eyebrow">The collection</div>
+        <h2>Featured Wallpapers</h2>
+        <p>Click any photo for full view with Next / Back navigation • Clean HD download with _tcs_studio_ filename & counter.</p>
+      </div>
     </div>
     <div class="grid" id="wallpaperGrid">
-      <div class="empty" id="photoLoading" style="display:block;">GitHub photos folder se wallpapers load ho rahe hain...</div>
+      <div class="empty" id="photoLoading" style="display:block;">Loading wallpapers from GitHub...</div>
       <div class="empty" id="empty">No matching wallpapers found.</div>
     </div>
   </section>
@@ -218,11 +263,15 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   <section class="section prompts" id="prompts">
     <div class="wrap">
       <div class="section-head">
-        <div><div class="eyebrow">Create with intelligence</div><h2>AI Prompt Library</h2><p>Click karke Back / Next mode me padhein aur copy karein.</p></div>
+        <div>
+          <div class="eyebrow">Create with intelligence</div>
+          <h2>AI Prompt Library</h2>
+          <p>Click any prompt to read in Back / Next viewer and copy.</p>
+        </div>
         <button class="btn" onclick="openViewer('prompts', 0)">← Back / Next View →</button>
       </div>
       <div class="prompt-grid" id="promptGrid">
-        <div class="empty" style="display:block;">prompts.json se AI prompts load ho rahe hain...</div>
+        <div class="empty" style="display:block;">Loading AI prompts...</div>
       </div>
     </div>
   </section>
@@ -233,17 +282,21 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <div class="mantra-copy" id="mantraList">
         <div class="eyebrow">Wisdom that lasts</div>
         <h2>Sanskrit Mantras</h2>
-        <p style="color:var(--muted);">mantras.json se mantras load ho rahe hain...</p>
+        <p style="color:var(--muted);">Loading mantras...</p>
       </div>
     </div>
   </section>
 
   <section class="section wrap" id="blogs">
     <div class="section-head">
-      <div><div class="eyebrow">Stories & Guides</div><h2>Latest Blogs</h2><p>Knowledge, updates and thoughts from The Creative Studio.</p></div>
+      <div>
+        <div class="eyebrow">Stories & Guides</div>
+        <h2>Latest Blogs</h2>
+        <p>Knowledge, updates and thoughts from The Creative Studio.</p>
+      </div>
     </div>
     <div class="blog-grid" id="blogGrid">
-      <div class="empty" style="display:block;">blogs.json se blogs load ho rahe hain...</div>
+      <div class="empty" style="display:block;">Loading blogs...</div>
     </div>
   </section>
 
@@ -251,7 +304,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <div class="newsletter">
       <div class="eyebrow">About Us</div>
       <h2 id="aboutTitle">The Creative Studio</h2>
-      <p id="aboutBody">Namaste! The Creative Studio (@tcs_studio_) ke official portal par aapka swagat hai.</p>
+      <p id="aboutBody">Welcome to the official portal of The Creative Studio (@tcs_studio_). Discover curated HD wallpapers, AI prompts, Sanskrit mantras and creative inspiration.</p>
       <div class="follow-btn-wrap">
         <a class="btn primary" href="https://www.instagram.com/tcs_studio_/" target="_blank" rel="noopener">
           Follow Us on Instagram (@tcs_studio_) ↗
@@ -262,11 +315,16 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
   <section class="section wrap" id="feedback">
     <div class="section-head">
-      <div><div class="eyebrow">Your Voice Matters</div><h2>Feedback & Reviews</h2><p>Har feedback yahan save rahega — apna sujhav zaroor dein.</p></div>
+      <div>
+        <div class="eyebrow">Your Voice Matters</div>
+        <h2>Feedback & Reviews</h2>
+        <p>Share your thoughts and ratings with everyone across mobile and desktop.</p>
+      </div>
     </div>
     <div class="fb-box">
+      <div class="fb-status" id="fbStatus">Connecting to feedback storage...</div>
       <form class="fb-form" id="feedbackForm">
-        <input id="fbName" placeholder="Aapka Naam" required>
+        <input id="fbName" placeholder="Your Name" required>
         <select id="fbRating">
           <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
           <option value="4">⭐⭐⭐⭐ (4/5)</option>
@@ -274,8 +332,8 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
           <option value="2">⭐⭐ (2/5)</option>
           <option value="1">⭐ (1/5)</option>
         </select>
-        <textarea id="fbMessage" placeholder="Apna feedback ya sujhav yahan likhein..." required></textarea>
-        <button class="btn primary" type="submit" style="justify-self:start;">Submit Feedback</button>
+        <textarea id="fbMessage" placeholder="Write your feedback or suggestion here..." required></textarea>
+        <button class="btn primary" type="submit" id="fbSubmitBtn" style="justify-self:start;">Submit Feedback</button>
       </form>
       <div class="fb-list" id="fbList"></div>
     </div>
@@ -307,11 +365,56 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 <div class="toast" id="toast"></div>
 
+<!-- Firebase Compat SDK for Global Feedback Sync (Mobile + Desktop) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
 const GITHUB_USER = "Kanhaiya227";
 const GITHUB_REPO = "Ashiwal_clouds";
 const WATERMARK_TAG = "@tcs_studio_";
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// ============================================================
+// GLOBAL FEEDBACK SETUP (Works across ALL mobiles & desktops)
+// Paste your Firebase config below to enable live cloud sync.
+// Until then, feedback safely saves in localStorage.
+// ============================================================
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+
+let db = null;
+const isFirebaseReady = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+if (isFirebaseReady && typeof firebase !== "undefined") {
+  try {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.firestore();
+  } catch (e) {
+    console.warn("Firebase init error:", e);
+  }
+}
+
+// Theme Mode Toggle (Dark / White Light)
+function applyTheme(mode) {
+  const isLight = mode === "light";
+  document.body.classList.toggle("light-theme", isLight);
+  const btn = document.getElementById("themeToggle");
+  if (btn) btn.textContent = isLight ? "🌙 Dark" : "☀️ Light";
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f8f6f2" : "#090909");
+  localStorage.setItem("tcs_theme", isLight ? "light" : "dark");
+}
+function toggleTheme() {
+  const next = document.body.classList.contains("light-theme") ? "dark" : "light";
+  applyTheme(next);
+}
+applyTheme(localStorage.getItem("tcs_theme") || "dark");
 
 function syncFrozenHeight() {
   const h = document.getElementById("frozenTop").offsetHeight;
@@ -371,42 +474,96 @@ document.getElementById("search").addEventListener("input", e => {
   });
 });
 
-function getFeedbacks() {
+// Feedback Helpers (Global Firestore + LocalStorage Fallback)
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+function getLocalFeedbacks() {
   try { return JSON.parse(localStorage.getItem("tcs_feedbacks") || "[]"); }
   catch (e) { return []; }
 }
-function renderFeedbacks() {
-  const list = getFeedbacks();
+function renderFeedbackList(list) {
   const box = document.getElementById("fbList");
   if (!list.length) {
-    box.innerHTML = `<div style="color:var(--muted);font-size:13px;grid-column:1/-1;">Abhi koi feedback nahi hai. Pehla feedback aap dein!</div>`;
+    box.innerHTML = `<div style="color:var(--muted);font-size:13px;grid-column:1/-1;">No feedback yet. Be the first to share your review!</div>`;
     return;
   }
   box.innerHTML = list.map(fb => `
     <div class="fb-card">
       <div class="fb-card-top">
-        <b>${fb.name}</b>
-        <span>${"⭐".repeat(Number(fb.rating || 5))}</span>
+        <b>${escapeHtml(fb.name)}</b>
+        <span>${"⭐".repeat(Math.max(1, Math.min(5, Number(fb.rating || 5))))}</span>
       </div>
-      <p>${fb.message}</p>
-      <small>${fb.date}</small>
+      <p>${escapeHtml(fb.message)}</p>
+      <small>${escapeHtml(fb.date || "")}</small>
     </div>`).join("");
 }
-document.getElementById("feedbackForm").addEventListener("submit", e => {
+
+function initFeedbacks() {
+  const statusEl = document.getElementById("fbStatus");
+  if (db) {
+    statusEl.textContent = "Live Cloud Sync enabled — feedback is visible across all mobile and desktop devices.";
+    db.collection("feedbacks")
+      .orderBy("createdAt", "desc")
+      .limit(50)
+      .onSnapshot(snap => {
+        const list = snap.docs.map(doc => doc.data());
+        renderFeedbackList(list);
+      }, err => {
+        console.warn("Firestore read error:", err);
+        statusEl.textContent = "Saved locally on this browser (cloud sync unavailable).";
+        renderFeedbackList(getLocalFeedbacks());
+      });
+  } else {
+    statusEl.textContent = "Local preview mode — add your Firebase config in index.html to sync across all mobile and desktop devices.";
+    renderFeedbackList(getLocalFeedbacks());
+  }
+}
+
+document.getElementById("feedbackForm").addEventListener("submit", async e => {
   e.preventDefault();
   const name = document.getElementById("fbName").value.trim();
-  const rating = document.getElementById("fbRating").value;
+  const rating = Number(document.getElementById("fbRating").value);
   const message = document.getElementById("fbMessage").value.trim();
+  const btn = document.getElementById("fbSubmitBtn");
   if (!name || !message) return;
-  const list = getFeedbacks();
-  list.unshift({
-    name, rating, message,
-    date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
-  });
-  localStorage.setItem("tcs_feedbacks", JSON.stringify(list));
-  e.target.reset();
-  renderFeedbacks();
-  toast("Shukriya! Aapka feedback save ho gaya.");
+
+  const entry = {
+    name,
+    rating,
+    message,
+    date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+    createdAt: Date.now()
+  };
+
+  btn.disabled = true;
+  btn.textContent = "Saving...";
+
+  if (db) {
+    try {
+      await db.collection("feedbacks").add(entry);
+      e.target.reset();
+      toast("Thank you! Your feedback is saved for everyone.");
+    } catch (err) {
+      const localList = getLocalFeedbacks();
+      localList.unshift(entry);
+      localStorage.setItem("tcs_feedbacks", JSON.stringify(localList));
+      renderFeedbackList(localList);
+      toast("Saved locally on this device.");
+    }
+  } else {
+    const localList = getLocalFeedbacks();
+    localList.unshift(entry);
+    localStorage.setItem("tcs_feedbacks", JSON.stringify(localList));
+    renderFeedbackList(localList);
+    e.target.reset();
+    toast("Thank you! Feedback saved.");
+  }
+
+  btn.disabled = false;
+  btn.textContent = "Submit Feedback";
 });
 
 function setDailyHeroPhoto(images) {
@@ -422,7 +579,7 @@ function setDailyHeroPhoto(images) {
 
 // Clean HD Download — NO watermark on image, _tcs_studio_ added after filename
 async function downloadWithWatermark(url, filename) {
-  toast("Clean HD photo download ho rahi hai...");
+  toast("Downloading clean HD image...");
   try {
     const res = await fetch(url);
     const blob = await res.blob();
@@ -445,7 +602,7 @@ async function downloadWithWatermark(url, filename) {
     toast(`Downloaded: ${finalFileName} (Total: ${total})`);
     if (viewerType === "photos") renderViewer();
   } catch (e) {
-    toast("Download error. Dubara try karein.");
+    toast("Download failed. Please try again.");
   }
 }
 
@@ -455,8 +612,8 @@ async function shareText(title, text, url) {
   }
   try {
     await navigator.clipboard.writeText(url || text);
-    toast("Link / Text copy ho gaya! Share karein.");
-  } catch (e) { toast("Share unavailable."); }
+    toast("Link copied! Ready to share.");
+  } catch (e) { toast("Share is unavailable on this browser."); }
 }
 
 function openViewer(type, idx) {
@@ -593,7 +750,7 @@ async function loadPhotos() {
       grid.insertBefore(card, document.getElementById("empty"));
     });
   } catch (e) {
-    loading.textContent = "Photos load nahi hui. GitHub photos folder check karein.";
+    loading.textContent = "Unable to load photos. Please check the GitHub photos folder.";
   }
 }
 
@@ -668,7 +825,7 @@ async function copyText(id, msg) {
 }
 
 syncFrozenHeight();
-renderFeedbacks();
+initFeedbacks();
 loadSiteConfig();
 loadPhotos();
 loadPrompts();
