@@ -9,8 +9,8 @@
 :root{--bg:#090909;--panel:#121212;--gold:#d6b56d;--gold2:#f2d99b;--muted:#a7a29a;--line:rgba(214,181,109,.22);--white:#f7f4ed}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1180px,93%);margin:auto}
 
-/* Fixed Top Stack: Running Banner + Header + Search Bar */
-.top-sticky-stack{position:fixed;top:0;left:0;right:0;width:100%;z-index:999;background:#090909;box-shadow:0 4px 18px rgba(0,0,0,.65)}
+/* Fixed Top Stack: Running Banner + Header + Search Bar + Hero Section */
+.top-sticky-stack{position:fixed;top:0;left:0;right:0;width:100%;z-index:999;background:#090909;border-bottom:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.78)}
 #tcs-running-banner{display:none;background:linear-gradient(90deg,#d6b56d,#f2d99b);color:#090909;padding:6px 0;font-weight:700;font-size:13px;overflow:hidden;white-space:nowrap;width:100%;position:relative}
 .ticker-track{display:inline-block;padding-left:100%;animation:tcsScroll 22s linear infinite;will-change:transform}
 #tcs-running-banner:hover .ticker-track{animation-play-state:paused}
@@ -18,27 +18,42 @@
 
 /* Header */
 header{background:rgba(9,9,9,.98);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .nav-left{display:flex;align-items:center;gap:12px}
 .menu-btn{background:none;border:1px solid var(--line);color:var(--gold2);font-size:20px;padding:4px 10px;border-radius:4px;cursor:pointer;line-height:1}
 .menu-btn:hover{border-color:var(--gold);background:rgba(214,181,109,.12)}
 .brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;letter-spacing:1.2px}
-.brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:18px;overflow:hidden;flex-shrink:0}
+.brand-mark{width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:18px;overflow:hidden;flex-shrink:0}
 .brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
 .brand strong{display:block;font-size:13px}
 .brand small{display:block;color:var(--muted);font:8px Arial;letter-spacing:2.5px;margin-top:2px}
-.nav-cta,.btn{border:1px solid var(--gold);padding:8px 14px;border-radius:2px;color:var(--gold2);background:transparent;cursor:pointer;font-size:11px;letter-spacing:.6px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.nav-cta,.btn{border:1px solid var(--gold);padding:7px 13px;border-radius:2px;color:var(--gold2);background:transparent;cursor:pointer;font-size:11px;letter-spacing:.6px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .nav-cta:hover,.btn:hover{background:var(--gold);color:#111}
 .btn.primary{background:var(--gold);color:#111;font-weight:700}
 
 /* Frozen Search Bar */
-.sticky-search-wrap{background:rgba(12,12,12,.98);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:9px 0}
-.searchbar{display:flex;align-items:center;max-width:520px;width:100%;margin:auto;border:1px solid var(--line);border-radius:24px;padding:6px 16px;background:#141414}
+.sticky-search-wrap{background:rgba(12,12,12,.98);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:8px 0}
+.searchbar{display:flex;align-items:center;max-width:520px;width:100%;margin:auto;border:1px solid var(--line);border-radius:24px;padding:5px 15px;background:#141414}
 .searchbar input{background:none;border:0;outline:0;color:white;width:100%;font-size:13px}
 .searchbar span{color:var(--gold);font-size:15px}
 
-/* Space for fixed top stack */
-main{padding-top:155px}
+/* Compact Frozen Hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px;padding:16px 0 18px}
+.eyebrow{color:var(--gold);font-size:9px;letter-spacing:3.2px;text-transform:uppercase}
+.hero h1{font:clamp(30px,4vw,48px)/.98 Georgia,serif;font-weight:400;margin:8px 0}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{max-width:480px;color:#b9b3a8;font-size:12.5px;margin:6px 0}
+.hero-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hero-art{position:relative;height:195px;border:1px solid var(--line);padding:7px;overflow:hidden}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:brightness(.76);transition:opacity .4s}
+.hero-art:after{content:"";position:absolute;inset:7px;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.8));pointer-events:none}
+.art-label{position:absolute;z-index:2;bottom:16px;left:18px;right:18px}
+.art-label span{display:block;color:var(--gold2);font-size:8px;letter-spacing:2.2px}
+.art-label b{font:19px Georgia,serif}
+.art-label small{display:block;color:#d8d2c6;font-size:10px;margin-top:2px}
+
+/* Space below fixed top stack (auto-adjusted by JS) */
+main{padding-top:385px}
 
 /* Sidebar */
 .sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1010;display:none}
@@ -52,23 +67,8 @@ main{padding-top:155px}
 .sidebar a:hover{border-color:var(--line);background:rgba(214,181,109,.1);color:var(--gold2)}
 .sidebar-foot{margin-top:auto;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 
-/* Hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px;padding:32px 0 46px}
-.eyebrow{color:var(--gold);font-size:10px;letter-spacing:3.5px;text-transform:uppercase}
-.hero h1{font:clamp(40px,5.5vw,68px)/.98 Georgia,serif;font-weight:400;margin:14px 0}
-.hero h1 em{color:var(--gold);font-style:normal}
-.hero p{max-width:480px;color:#b9b3a8;font-size:14px}
-.hero-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.hero-art{position:relative;height:310px;border:1px solid var(--line);padding:10px;overflow:hidden}
-.hero-art img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:brightness(.76);transition:opacity .4s}
-.hero-art:after{content:"";position:absolute;inset:10px;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.78));pointer-events:none}
-.art-label{position:absolute;z-index:2;bottom:22px;left:22px;right:22px}
-.art-label span{display:block;color:var(--gold2);font-size:9px;letter-spacing:2.5px}
-.art-label b{font:22px Georgia,serif}
-.art-label small{display:block;color:#d8d2c6;font-size:11px;margin-top:4px}
-
 /* Sections */
-.section{padding:48px 0;scroll-margin-top:165px}
+.section{padding:44px 0;scroll-margin-top:400px}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
 .section h2{font:clamp(26px,3.5vw,38px) Georgia,serif;font-weight:400;margin:6px 0}
 .section-head p{color:var(--muted);font-size:13px;margin:0}
@@ -96,7 +96,7 @@ main{padding-top:155px}
 .prompt p{color:#bdb6aa;font-size:13px;white-space:pre-line;margin:0 0 12px}
 .inline-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .mantra{display:grid;grid-template-columns:.75fr 1.25fr;gap:28px;align-items:start}
-.mantra-visual{min-height:220px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.75)),url('https://images.unsplash.com/photo-1604608672516-3f4c5f9f8d1f?auto=format&fit=crop&w=900&q=80') center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);font:32px Georgia,serif;position:sticky;top:175px}
+.mantra-visual{min-height:220px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.75)),url('https://images.unsplash.com/photo-1604608672516-3f4c5f9f8d1f?auto=format&fit=crop&w=900&q=80') center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);font:32px Georgia,serif}
 .mantra-copy{border-left:1px solid var(--gold);padding:8px 0 8px 22px}
 .mantra-copy h3{font:22px Georgia,serif;margin:6px 0;cursor:pointer}
 .mantra-copy p{color:#c3bcae;white-space:pre-line;font-size:13px;margin:0 0 10px}
@@ -136,13 +136,13 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 .toast{position:fixed;bottom:18px;right:18px;background:var(--gold);color:#111;padding:10px 16px;display:none;z-index:1200;font-size:12px;font-weight:700;border-radius:3px}
 
 @media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){main{padding-top:148px}.hero{grid-template-columns:1fr;padding:24px 0}.hero-art{height:240px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.thumb{height:175px}.prompt-grid,.blog-grid,.mantra,.fb-list{grid-template-columns:1fr}.fb-form{grid-template-columns:1fr}.mantra-visual{position:static}.nav-cta{display:none}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:12px;padding:12px 0 14px}.hero-art{height:145px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.thumb{height:175px}.prompt-grid,.blog-grid,.mantra,.fb-list{grid-template-columns:1fr}.fb-form{grid-template-columns:1fr}.nav-cta{display:none}}
 </style>
 </head>
 <body>
 
-<!-- Frozen Top Stack: Banner + Header + Search Bar -->
-<div class="top-sticky-stack">
+<!-- Frozen Top Stack: Banner + Header + Search Bar + Hero Section -->
+<div class="top-sticky-stack" id="frozenTop">
   <div id="tcs-running-banner"><div class="ticker-track" id="tcs-marquee-text"></div></div>
 
   <header>
@@ -166,25 +166,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       </label>
     </div>
   </div>
-</div>
 
-<!-- Sidebar Menu -->
-<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-head">
-    <b>The Creative Studio</b>
-    <button class="close-btn" onclick="toggleSidebar(false)">×</button>
-  </div>
-  <a href="#wallpapers" onclick="toggleSidebar(false)">🖼️ HD Wallpapers</a>
-  <a href="#prompts" onclick="toggleSidebar(false)">🤖 AI Prompts</a>
-  <a href="#mantras" onclick="toggleSidebar(false)">🕉️ Sanskrit Mantras</a>
-  <a href="#blogs" onclick="toggleSidebar(false)">📝 Blogs</a>
-  <a href="#about" onclick="toggleSidebar(false)">ℹ️ About Me</a>
-  <a href="#feedback" onclick="toggleSidebar(false)">⭐ Feedback</a>
-  <div class="sidebar-foot">@tcs_studio_ • Create · Explore · Inspire</div>
-</aside>
-
-<main>
   <section class="wrap hero">
     <div>
       <div class="eyebrow">A curated world of imagination</div>
@@ -204,10 +186,28 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       </div>
     </div>
   </section>
+</div>
 
+<!-- Sidebar Menu -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <b>The Creative Studio</b>
+    <button class="close-btn" onclick="toggleSidebar(false)">×</button>
+  </div>
+  <a href="#wallpapers" onclick="toggleSidebar(false)">🖼️ HD Wallpapers</a>
+  <a href="#prompts" onclick="toggleSidebar(false)">🤖 AI Prompts</a>
+  <a href="#mantras" onclick="toggleSidebar(false)">🕉️ Sanskrit Mantras</a>
+  <a href="#blogs" onclick="toggleSidebar(false)">📝 Blogs</a>
+  <a href="#about" onclick="toggleSidebar(false)">ℹ️ About Me</a>
+  <a href="#feedback" onclick="toggleSidebar(false)">⭐ Feedback</a>
+  <div class="sidebar-foot">@tcs_studio_ • Create · Explore · Inspire</div>
+</aside>
+
+<main id="mainContent">
   <section class="section wrap" id="wallpapers">
     <div class="section-head">
-      <div><div class="eyebrow">The collection</div><h2>Featured Wallpapers</h2><p>Photo par click karke Next/Back dekhein • Download with @tcs_studio_ tag & count.</p></div>
+      <div><div class="eyebrow">The collection</div><h2>Featured Wallpapers</h2><p>Photo par click karke Next/Back dekhein • Clean HD download with _tcs_studio_ filename & count.</p></div>
     </div>
     <div class="grid" id="wallpaperGrid">
       <div class="empty" id="photoLoading" style="display:block;">GitHub photos folder se wallpapers load ho rahe hain...</div>
@@ -313,6 +313,16 @@ const GITHUB_REPO = "Ashiwal_clouds";
 const WATERMARK_TAG = "@tcs_studio_";
 document.getElementById("year").textContent = new Date().getFullYear();
 
+function syncFrozenHeight() {
+  const h = document.getElementById("frozenTop").offsetHeight;
+  document.getElementById("mainContent").style.paddingTop = (h + 12) + "px";
+  document.querySelectorAll("main .section").forEach(s => {
+    s.style.scrollMarginTop = (h + 10) + "px";
+  });
+}
+window.addEventListener("resize", syncFrozenHeight);
+window.addEventListener("load", syncFrozenHeight);
+
 let photosData = [];
 let promptsData = [];
 let mantrasData = [];
@@ -410,51 +420,30 @@ function setDailyHeroPhoto(images) {
     `${now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })} • ${pick.title}`;
 }
 
+// Clean HD Download — NO watermark on image, _tcs_studio_ added after filename
 async function downloadWithWatermark(url, filename) {
-  toast("Watermark tag laga kar download ho rahi hai...");
+  toast("Clean HD photo download ho rahi hai...");
   try {
     const res = await fetch(url);
     const blob = await res.blob();
-    const img = new Image();
-    img.crossOrigin = "anonymous";
+
+    const extMatch = filename.match(/\.[^/.]+$/);
+    const ext = extMatch ? extMatch[0] : ".jpg";
+    const cleanName = filename.replace(/\.[^/.]+$/, "").trim().replace(/\s+/g, "_");
+    const finalFileName = `${cleanName}_tcs_studio_${ext}`;
+
     const objUrl = URL.createObjectURL(blob);
-    img.onload = () => {
-      const canvas = document.createElement("canvas");
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0);
+    const a = document.createElement("a");
+    a.href = objUrl;
+    a.download = finalFileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(objUrl);
 
-      const fontSize = Math.max(18, Math.round(canvas.width * 0.032));
-      ctx.font = `bold ${fontSize}px Arial, sans-serif`;
-      const textWidth = ctx.measureText(WATERMARK_TAG).width;
-      const padX = Math.round(fontSize * 0.7);
-      const padY = Math.round(fontSize * 0.45);
-      const boxW = textWidth + padX * 2;
-      const boxH = fontSize + padY * 2;
-      const x = canvas.width - boxW - Math.round(fontSize * 0.8);
-      const y = canvas.height - boxH - Math.round(fontSize * 0.8);
-
-      ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
-      ctx.fillRect(x, y, boxW, boxH);
-      ctx.fillStyle = "#f2d99b";
-      ctx.textBaseline = "middle";
-      ctx.fillText(WATERMARK_TAG, x + padX, y + boxH / 2);
-
-      canvas.toBlob(finalBlob => {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(finalBlob);
-        a.download = `tcs_studio_${filename.replace(/\.[^/.]+$/, "")}.jpg`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(objUrl);
-        const total = incrementDownloadCount(filename);
-        toast(`Downloaded! (Total Downloads: ${total})`);
-        if (viewerType === "photos") renderViewer();
-      }, "image/jpeg", 0.94);
-    };
-    img.src = objUrl;
+    const total = incrementDownloadCount(filename);
+    toast(`Downloaded: ${finalFileName} (Total: ${total})`);
+    if (viewerType === "photos") renderViewer();
   } catch (e) {
     toast("Download error. Dubara try karein.");
   }
@@ -544,6 +533,7 @@ async function loadSiteConfig() {
       }
       if (cfg.aboutTitle) document.getElementById("aboutTitle").textContent = cfg.aboutTitle;
       if (cfg.aboutBody) document.getElementById("aboutBody").textContent = cfg.aboutBody;
+      syncFrozenHeight();
     }
   } catch (e) {}
 
@@ -555,6 +545,7 @@ async function loadSiteConfig() {
       if (bText) {
         document.getElementById("tcs-marquee-text").textContent = bText + "     •     " + bText;
         document.getElementById("tcs-running-banner").style.display = "block";
+        syncFrozenHeight();
       }
     }
   } catch (e) {}
@@ -676,6 +667,7 @@ async function copyText(id, msg) {
   } catch (e) { toast("Copy failed."); }
 }
 
+syncFrozenHeight();
 renderFeedbacks();
 loadSiteConfig();
 loadPhotos();
