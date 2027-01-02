@@ -46,18 +46,16 @@ a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
 .wrap{width:min(1180px,93%);margin:auto}
 
-/* Fixed Top Stack: Running Banner + Header + Search Bar + Hero Section */
 .top-sticky-stack{position:fixed;top:0;left:0;right:0;width:100%;z-index:999;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
 #tcs-running-banner{display:none;background:linear-gradient(90deg,#d6b56d,#f2d99b);color:#090909;padding:6px 0;font-weight:700;font-size:13px;overflow:hidden;white-space:nowrap;width:100%;position:relative}
 .ticker-track{display:inline-block;padding-left:100%;animation:tcsScroll 22s linear infinite;will-change:transform}
 #tcs-running-banner:hover .ticker-track{animation-play-state:paused}
 @keyframes tcsScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 
-/* Header */
 header{background:var(--header-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .nav-left,.nav-right{display:flex;align-items:center;gap:10px}
-.menu-btn,.theme-btn{background:none;border:1px solid var(--line);color:var(--gold2);font-size:15px;padding:5px 10px;border-radius:4px;cursor:pointer;line-height:1.2;display:inline-flex;align-items:center;gap:5px}
+.menu-btn,.theme-btn{background:none;border:1px solid var(--line);color:var(--gold2);font-size:14px;padding:5px 10px;border-radius:4px;cursor:pointer;line-height:1.2;display:inline-flex;align-items:center;gap:5px}
 .menu-btn{font-size:20px;padding:4px 10px}
 .menu-btn:hover,.theme-btn:hover{border-color:var(--gold);background:rgba(214,181,109,.12)}
 .brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;letter-spacing:1.2px}
@@ -69,30 +67,27 @@ header{background:var(--header-bg);backdrop-filter:blur(14px);border-bottom:1px 
 .nav-cta:hover,.btn:hover{background:var(--gold);color:#111}
 .btn.primary{background:var(--gold);color:#111;font-weight:700}
 
-/* Frozen Search Bar */
 .sticky-search-wrap{background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:8px 0}
 .searchbar{display:flex;align-items:center;max-width:520px;width:100%;margin:auto;border:1px solid var(--line);border-radius:24px;padding:5px 15px;background:var(--search-bg)}
 .searchbar input{background:none;border:0;outline:0;color:var(--white);width:100%;font-size:13px}
 .searchbar span{color:var(--gold);font-size:15px}
 
-/* Compact Frozen Hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px;padding:16px 0 18px}
+main{padding-top:152px}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:32px;padding:28px 0 34px}
 .eyebrow{color:var(--gold);font-size:9px;letter-spacing:3.2px;text-transform:uppercase;font-weight:600}
-.hero h1{font:clamp(30px,4vw,48px)/.98 Georgia,serif;font-weight:400;margin:8px 0}
+.hero h1{font:clamp(34px,4.5vw,56px)/.98 Georgia,serif;font-weight:400;margin:10px 0}
 .hero h1 em{color:var(--gold);font-style:normal}
-.hero p{max-width:480px;color:var(--muted);font-size:12.5px;margin:6px 0}
-.hero-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.hero-art{position:relative;height:195px;border:1px solid var(--line);padding:7px;overflow:hidden;background:var(--panel)}
+.hero p{max-width:480px;color:var(--muted);font-size:13px;margin:8px 0}
+.hero-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.hero-art{position:relative;height:250px;border:1px solid var(--line);padding:8px;overflow:hidden;background:var(--panel)}
 .hero-art img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:brightness(.76);transition:opacity .4s}
-.hero-art:after{content:"";position:absolute;inset:7px;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.8));pointer-events:none}
-.art-label{position:absolute;z-index:2;bottom:16px;left:18px;right:18px;color:#fff}
+.hero-art:after{content:"";position:absolute;inset:8px;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.8));pointer-events:none}
+.art-label{position:absolute;z-index:2;bottom:18px;left:20px;right:20px;color:#fff}
 .art-label span{display:block;color:#f2d99b;font-size:8px;letter-spacing:2.2px}
-.art-label b{font:19px Georgia,serif}
+.art-label b{font:20px Georgia,serif}
 .art-label small{display:block;color:#e4dfd5;font-size:10px;margin-top:2px}
 
-main{padding-top:385px}
-
-/* Sidebar */
 .sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1010;display:none}
 .sidebar-overlay.open{display:block}
 .sidebar{position:fixed;top:0;left:-270px;width:260px;height:100%;background:var(--panel);border-right:1px solid var(--line);z-index:1020;transition:.25s ease;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
@@ -104,14 +99,12 @@ main{padding-top:385px}
 .sidebar a:hover{border-color:var(--line);background:rgba(214,181,109,.12);color:var(--gold2)}
 .sidebar-foot{margin-top:auto;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 
-/* Sections */
-.section{padding:44px 0;scroll-margin-top:400px}
+.section{padding:44px 0;scroll-margin-top:165px}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
 .section h2{font:clamp(26px,3.5vw,38px) Georgia,serif;font-weight:400;margin:6px 0}
 .section-head p{color:var(--muted);font-size:13px;margin:0}
 
-/* Small Photo Cards */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.2s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-3px);border-color:var(--gold)}
 .thumb{height:210px;position:relative;background:#1a1a1a;overflow:hidden;cursor:pointer}
@@ -124,7 +117,6 @@ main{padding-top:385px}
 .card-actions .btn{padding:6px 6px;font-size:10px}
 .empty{display:none;color:var(--muted);padding:26px;text-align:center;border:1px dashed var(--line);grid-column:1/-1;font-size:13px}
 
-/* Prompts, Mantras, Blogs */
 .prompts{background:var(--panel-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .prompt-grid,.blog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .prompt{padding:18px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
@@ -140,7 +132,6 @@ main{padding-top:385px}
 .mantra-item{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .mantra-item:last-child{border-bottom:none}
 
-/* About & Feedback */
 .newsletter{padding:36px 20px;background:var(--panel-alt);border:1px solid var(--line);text-align:center}
 .newsletter p{color:var(--text-soft);font-size:13px;max-width:650px;margin:0 auto;white-space:pre-line}
 .follow-btn-wrap{margin-top:22px}
@@ -161,7 +152,6 @@ main{padding-top:385px}
 footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
 .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
-/* Popup Viewer Modal */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:1100;display:none;align-items:center;justify-content:center;padding:16px}
 .modal-bg.open{display:flex}
 .modal-box{background:var(--panel);border:1px solid var(--gold);width:min(680px,100%);max-height:92vh;overflow:auto;padding:18px;position:relative;border-radius:4px}
@@ -173,13 +163,27 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 .modal-count{font-size:12px;color:var(--muted)}
 .toast{position:fixed;bottom:18px;right:18px;background:var(--gold);color:#111;padding:10px 16px;display:none;z-index:1200;font-size:12px;font-weight:700;border-radius:3px}
 
-@media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;gap:12px;padding:12px 0 14px}.hero-art{height:145px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.thumb{height:175px}.prompt-grid,.blog-grid,.mantra,.fb-list{grid-template-columns:1fr}.fb-form{grid-template-columns:1fr}.nav-cta{display:none}}
+@media (max-width: 980px) {
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .thumb { height: 185px; }
+}
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 14px; padding: 14px 0 18px; }
+  .hero-art { height: 135px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .thumb { height: 135px; }
+  .card-body { padding: 8px; gap: 6px; }
+  .card-body h3 { font-size: 12px; }
+  .card-actions .btn { padding: 5px 4px; font-size: 9px; }
+  .prompt-grid, .blog-grid, .mantra, .fb-list { grid-template-columns: 1fr; }
+  .fb-form { grid-template-columns: 1fr; }
+  .nav-cta { display: none; }
+}
 </style>
 </head>
 <body>
 
-<!-- Frozen Top Stack: Banner + Header + Search Bar + Hero Section -->
 <div class="top-sticky-stack" id="frozenTop">
   <div id="tcs-running-banner"><div class="ticker-track" id="tcs-marquee-text"></div></div>
 
@@ -207,7 +211,24 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       </label>
     </div>
   </div>
+</div>
 
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <b>The Creative Studio</b>
+    <button class="close-btn" onclick="toggleSidebar(false)">×</button>
+  </div>
+  <a href="#wallpapers" onclick="toggleSidebar(false)">HD Wallpapers</a>
+  <a href="#prompts" onclick="toggleSidebar(false)">AI Prompts</a>
+  <a href="#mantras" onclick="toggleSidebar(false)">Sanskrit Mantras</a>
+  <a href="#blogs" onclick="toggleSidebar(false)">Blogs</a>
+  <a href="#about" onclick="toggleSidebar(false)">About Us</a>
+  <a href="#feedback" onclick="toggleSidebar(false)">Feedback</a>
+  <div class="sidebar-foot">@tcs_studio_ • Create · Explore · Inspire</div>
+</aside>
+
+<main id="mainContent">
   <section class="wrap hero">
     <div>
       <div class="eyebrow">A curated world of imagination</div>
@@ -227,25 +248,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       </div>
     </div>
   </section>
-</div>
 
-<!-- Sidebar Menu -->
-<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-head">
-    <b>The Creative Studio</b>
-    <button class="close-btn" onclick="toggleSidebar(false)">×</button>
-  </div>
-  <a href="#wallpapers" onclick="toggleSidebar(false)">🖼️ HD Wallpapers</a>
-  <a href="#prompts" onclick="toggleSidebar(false)">🤖 AI Prompts</a>
-  <a href="#mantras" onclick="toggleSidebar(false)">🕉️ Sanskrit Mantras</a>
-  <a href="#blogs" onclick="toggleSidebar(false)">📝 Blogs</a>
-  <a href="#about" onclick="toggleSidebar(false)">ℹ️ About Us</a>
-  <a href="#feedback" onclick="toggleSidebar(false)">⭐ Feedback</a>
-  <div class="sidebar-foot">@tcs_studio_ • Create · Explore · Inspire</div>
-</aside>
-
-<main id="mainContent">
   <section class="section wrap" id="wallpapers">
     <div class="section-head">
       <div>
@@ -365,7 +368,6 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 <div class="toast" id="toast"></div>
 
-<!-- Firebase Compat SDK for Global Feedback Sync (Mobile + Desktop) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
@@ -375,11 +377,6 @@ const GITHUB_REPO = "Ashiwal_clouds";
 const WATERMARK_TAG = "@tcs_studio_";
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ============================================================
-// GLOBAL FEEDBACK SETUP (Works across ALL mobiles & desktops)
-// Paste your Firebase config below to enable live cloud sync.
-// Until then, feedback safely saves in localStorage.
-// ============================================================
 const FIREBASE_CONFIG = {
   apiKey: "",
   authDomain: "",
@@ -400,7 +397,6 @@ if (isFirebaseReady && typeof firebase !== "undefined") {
   }
 }
 
-// Theme Mode Toggle (Dark / White Light)
 function applyTheme(mode) {
   const isLight = mode === "light";
   document.body.classList.toggle("light-theme", isLight);
@@ -418,7 +414,7 @@ applyTheme(localStorage.getItem("tcs_theme") || "dark");
 
 function syncFrozenHeight() {
   const h = document.getElementById("frozenTop").offsetHeight;
-  document.getElementById("mainContent").style.paddingTop = (h + 12) + "px";
+  document.getElementById("mainContent").style.paddingTop = (h + 8) + "px";
   document.querySelectorAll("main .section").forEach(s => {
     s.style.scrollMarginTop = (h + 10) + "px";
   });
@@ -474,7 +470,6 @@ document.getElementById("search").addEventListener("input", e => {
   });
 });
 
-// Feedback Helpers (Global Firestore + LocalStorage Fallback)
 function escapeHtml(str) {
   return String(str || "").replace(/[&<>"']/g, m => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -511,13 +506,12 @@ function initFeedbacks() {
       .onSnapshot(snap => {
         const list = snap.docs.map(doc => doc.data());
         renderFeedbackList(list);
-      }, err => {
-        console.warn("Firestore read error:", err);
+      }, () => {
         statusEl.textContent = "Saved locally on this browser (cloud sync unavailable).";
         renderFeedbackList(getLocalFeedbacks());
       });
   } else {
-    statusEl.textContent = "Local preview mode — add your Firebase config in index.html to sync across all mobile and desktop devices.";
+    statusEl.textContent = "Local preview mode — add your Firebase config to sync across all devices.";
     renderFeedbackList(getLocalFeedbacks());
   }
 }
@@ -577,7 +571,6 @@ function setDailyHeroPhoto(images) {
     `${now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })} • ${pick.title}`;
 }
 
-// Clean HD Download — NO watermark on image, _tcs_studio_ added after filename
 async function downloadWithWatermark(url, filename) {
   toast("Downloading clean HD image...");
   try {
