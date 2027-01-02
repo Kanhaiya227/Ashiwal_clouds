@@ -30,7 +30,7 @@ header{position:sticky;top:0;z-index:35;background:rgba(9,9,9,.96);backdrop-filt
 .nav-cta:hover,.btn:hover{background:var(--gold);color:#111}
 .btn.primary{background:var(--gold);color:#111;font-weight:700}
 
-/* Frozen / Sticky Search Bar (Always stays at top under header) */
+/* Frozen / Sticky Search Bar */
 .sticky-search-wrap{position:sticky;top:70px;z-index:30;background:rgba(12,12,12,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0}
 .searchbar{display:flex;align-items:center;max-width:520px;width:100%;margin:auto;border:1px solid var(--line);border-radius:24px;padding:7px 16px;background:#141414}
 .searchbar input{background:none;border:0;outline:0;color:white;width:100%;font-size:13px}
@@ -166,7 +166,6 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   </div>
 </header>
 
-<!-- Frozen / Sticky Search Bar -->
 <div class="sticky-search-wrap">
   <div class="wrap">
     <label class="searchbar">
@@ -187,7 +186,6 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <a class="btn" href="#feedback">GIVE FEEDBACK</a>
       </div>
     </div>
-    <!-- Daily Auto-Changing Hero Image Box -->
     <div class="hero-art">
       <img id="dailyHeroImg" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" alt="Daily Featured View">
       <div class="art-label">
@@ -248,7 +246,6 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     </div>
   </section>
 
-  <!-- Feedback Section (Saved in localStorage) -->
   <section class="section wrap" id="feedback">
     <div class="section-head">
       <div><div class="eyebrow">Your Voice Matters</div><h2>Feedback & Reviews</h2><p>Har feedback yahan save rahega — apna sujhav zaroor dein.</p></div>
@@ -333,7 +330,6 @@ function toast(msg) {
   setTimeout(() => t.style.display = "none", 2600);
 }
 
-// Frozen Search Bar Filter (filters wallpapers, prompts & mantras)
 document.getElementById("search").addEventListener("input", e => {
   const q = e.target.value.toLowerCase().trim();
   let shownPhotos = 0;
@@ -352,7 +348,6 @@ document.getElementById("search").addEventListener("input", e => {
   });
 });
 
-// Feedback Save & Render (localStorage)
 function getFeedbacks() {
   try { return JSON.parse(localStorage.getItem("tcs_feedbacks") || "[]"); }
   catch (e) { return []; }
@@ -394,7 +389,6 @@ document.getElementById("feedbackForm").addEventListener("submit", e => {
   toast("Shukriya! Aapka feedback save ho gaya.");
 });
 
-// Daily Auto-Change Hero Image
 function setDailyHeroPhoto(images) {
   if (!images || !images.length) return;
   const now = new Date();
@@ -655,4 +649,17 @@ async function loadBlogs() {
 
 async function copyText(id, msg) {
   try {
-    await navigator.clipboard.write
+    await navigator.clipboard.writeText(document.getElementById(id).innerText);
+    toast(msg);
+  } catch (e) { toast("Copy failed."); }
+}
+
+renderFeedbacks();
+loadSiteConfig();
+loadPhotos();
+loadPrompts();
+loadMantras();
+loadBlogs();
+</script>
+</body>
+</html>
